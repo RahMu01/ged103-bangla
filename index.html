@@ -2019,5 +2019,15 @@
     renderSentenceFc();
     renderSentenceList();
   </script>
+  <!-- Visitor counter: counts each new browser session opening this page (no personal data) -->
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('ged103-counted')) return;
+        sessionStorage.setItem('ged103-counted', '1');
+      } catch (e) {}
+      fetch('https://countapi.mileshilliard.com/api/v1/hit/rahmu01-ged103-bangla-opens-2026-x7k9').catch(function () {});
+    })();
+  </script>
 </body>
 </html>
