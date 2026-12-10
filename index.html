@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Functional Bengali (GED 103) — বাংলা ব্যাকরণ ও সাহিত্য</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #eef2ff 0%, #f8fafc 45%, #f1f5f9 100%);
+      color: #0f172a;
+    }
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    /* Glowing card aura & smooth hover */
+    .card-glow-shell {
+      position: relative;
+      border-radius: 1.75rem;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .card-glow-shell::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 1.9rem;
+      background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899, #3b82f6);
+      opacity: 0.38;
+      filter: blur(16px);
+      z-index: 0;
+      transition: opacity 0.35s ease, filter 0.35s ease;
+    }
+    .card-glow-shell:hover {
+      transform: translateY(-3px);
+    }
+    .card-glow-shell:hover::before {
+      opacity: 0.72;
+      filter: blur(22px);
+    }
+    .card-glow-special::before {
+      background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6, #6366f1);
+    }
+    .btn-lift {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-lift:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.25);
+    }
+    .btn-lift:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .stat-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
+      border-color: #c7d2fe;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    @keyframes gateIn {
+      from { opacity: 0; transform: scale(0.94) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .animate-shake { animation: shakeX 0.38s ease-in-out; }
+    .animate-gate-in { animation: gateIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes logoReveal {
+      0% { opacity: 0; transform: scale(0.75) translateY(16px); letter-spacing: 0.25em; }
+      60% { opacity: 1; transform: scale(1.04) translateY(0); letter-spacing: 0.06em; }
+      100% { opacity: 1; transform: scale(1) translateY(0); letter-spacing: 0.04em; }
+    }
+    @keyframes barFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    @keyframes ringSpin {
+      0% { transform: rotate(0deg) scale(0.95); }
+      50% { transform: rotate(180deg) scale(1.05); }
+      100% { transform: rotate(360deg) scale(0.95); }
+    }
+    .animate-logo-reveal { animation: logoReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-bar-fill { animation: barFill 2.1s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .animate-ring-spin { animation: ringSpin 6s linear infinite; }
+    @keyframes slideInRight {
+      0% { opacity: 0; transform: translate(48px, -50%) scale(0.85); }
+      70% { opacity: 1; transform: translate(-4px, -50%) scale(1.03); }
+      100% { opacity: 1; transform: translate(0, -50%) scale(1); }
+    }
+    .animate-dock-in { animation: slideInRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Opening Splash Animation with RahMu Logo -->
+  <div id="splash-intro" class="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-slate-950 px-4 transition-all duration-700">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-indigo-600/25 via-purple-600/20 to-pink-500/25 blur-3xl animate-pulse"></div>
+    </div>
+
+    <div class="relative z-10 flex flex-col items-center text-center space-y-6">
+      <!-- Animated RahMu Logo Emblem -->
+      <div class="relative w-28 h-28 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border-2 border-dashed border-indigo-400/50 animate-ring-spin"></div>
+        <div class="w-22 h-22 w-[88px] h-[88px] rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 p-[2px] shadow-2xl shadow-indigo-500/40 animate-float">
+          <div class="w-full h-full rounded-[22px] bg-slate-950/90 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="rahmuGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#818cf8" />
+                  <stop offset="50%" stop-color="#c084fc" />
+                  <stop offset="100%" stop-color="#f472b6" />
+                </linearGradient>
+              </defs>
+              <path d="M16 48V16H33C40.5 16 45 20.2 45 26.5C45 31.6 41.8 35.4 36.2 36.6L46.5 48H37.8L28.5 37.2H23V48H16ZM23 31.4H32.2C36 31.4 38 29.5 38 26.5C38 23.5 36 21.6 32.2 21.6H23V31.4Z" fill="url(#rahmuGrad)" />
+              <circle cx="49" cy="17" r="4.5" fill="#f472b6" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- RahMu Wordmark -->
+      <div class="space-y-1.5">
+        <h1 class="text-4xl sm:text-5xl font-extrabold bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300 bg-clip-text text-transparent animate-logo-reveal">
+          RahMu
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 tracking-wide">
+          Functional Bengali • GED 103
+        </p>
+      </div>
+
+      <!-- Loading Progress Bar -->
+      <div class="w-52 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+        <div class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 animate-bar-fill rounded-full"></div>
+      </div>
+
+      <button id="splash-skip" type="button" class="text-xs text-slate-500 hover:text-slate-300 transition-colors pt-1">
+        এড়িয়ে যান →
+      </button>
+    </div>
+  </div>
+
+  <!-- Security Gate / Opening Animation -->
+  <div id="security-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 backdrop-blur-xl px-4 transition-all duration-500">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-indigo-600/25 blur-3xl animate-pulse"></div>
+      <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-fuchsia-600/20 blur-3xl animate-pulse"></div>
+    </div>
+
+    <div id="gate-card" class="relative z-10 w-full max-w-md bg-slate-900/90 border border-indigo-500/40 rounded-3xl p-7 sm:p-8 shadow-2xl shadow-indigo-500/20 text-center space-y-6 animate-gate-in">
+      <div class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white flex items-center justify-center text-xl font-extrabold shadow-lg shadow-indigo-500/40 animate-float tracking-tight">
+        RM
+      </div>
+      <div class="space-y-1.5">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+          GED 103 • Functional Bengali
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">নিরাপত্তা যাচাই</h2>
+        <p class="text-xs sm:text-sm text-slate-400">কোর্স মেনুতে প্রবেশ করতে অ্যাক্সেস কোড দিন</p>
+      </div>
+
+      <form id="gate-form" class="space-y-3.5 text-left">
+        <div class="relative">
+          <input id="gate-input" type="password" autocomplete="off" placeholder="কোড লিখুন..." class="w-full bg-slate-800/90 border border-slate-700 focus:border-indigo-400 rounded-2xl px-4 py-3 text-white placeholder-slate-500 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50 pr-12" />
+          <button id="gate-toggle-vis" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white px-2 py-1 rounded-lg">
+            দেখুন
+          </button>
+        </div>
+        <div id="gate-error" class="hidden text-xs sm:text-sm text-rose-400 font-medium text-center">
+          ভুল কোড! সঠিক কোড দিয়ে আবার চেষ্টা করুন।
+        </div>
+        <button id="gate-submit" type="submit" class="btn-lift w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-500/30 hover:from-indigo-500 hover:to-pink-500">
+          আনলক করুন →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="btn-back-menu" type="button" class="hidden btn-lift px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold border border-slate-200">
+          ← মেনু
+        </button>
+        <button id="btn-back-grammar" type="button" class="hidden btn-lift px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold border border-indigo-200">
+          ← ব্যাকরণ মেনু
+        </button>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-indigo-500/25">
+          ব
+        </div>
+        <div>
+          <h1 id="header-title" class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Functional Bengali (GED 103)</h1>
+          <p id="header-subtitle" class="text-xs text-slate-500">কোর্স মেনু • বাংলা ব্যাকরণ ও বাংলা সাহিত্য</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher (visible inside বাংলা ব্যাকরণ) -->
+      <nav id="grammar-nav" class="hidden flex items-center bg-slate-100/90 p-1 rounded-xl gap-1 border border-slate-200/60" aria-label="মোড নির্বাচন">
+        <button id="tab-flashcard" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm">
+          ফ্ল্যাশকার্ড
+        </button>
+        <button id="tab-quiz" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 hover:bg-white/60">
+          কুইজ (MCQ)
+        </button>
+        <button id="tab-list" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 hover:bg-white/60">
+          সম্পূর্ণ তালিকা
+        </button>
+        <button id="tab-rules" type="button" class="hidden px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 hover:bg-white/60">
+          নিয়ম
+        </button>
+      </nav>
+      <button id="btn-lock-app" type="button" class="btn-lift px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 text-xs font-semibold border border-slate-200" title="অ্যাপ লক করুন">
+        🔒 লক
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
+    <!-- MAIN MENU VIEW (GED 103) -->
+    <section id="view-menu" class="space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-3">
+          GED 103 • Functional Bengali
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">কোর্স মডিউল নির্বাচন করুন</h2>
+        <p class="text-sm text-slate-600 mt-1.5">অনুশীলন শুরু করতে নিচের মডিউল থেকে একটি শাখা বেছে নিন।</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5">
+        <!-- Bangla Grammar Card (Unlocked) -->
+        <button id="menu-open-grammar" type="button" class="text-left card-glow-shell bg-white rounded-3xl border-2 border-indigo-200 p-6 sm:p-7 shadow-md flex flex-col justify-between gap-5 cursor-pointer">
+          <div class="relative z-10 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center text-xl font-bold shadow-md shadow-indigo-500/25">
+                অ
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                সক্রিয়
+              </span>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">বাংলা ব্যাকরণ</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                প্রমিত বাংলা বানানের নিয়ম, বানান শুদ্ধিকরণ ফ্ল্যাশকার্ড, এমসিকিউ কুইজ এবং সম্পূর্ণ শব্দতালিকা।
+              </p>
+            </div>
+          </div>
+          <div class="relative z-10 flex items-center justify-between pt-2 border-t border-slate-100 text-xs sm:text-sm font-semibold text-indigo-600">
+            <span>প্রবেশ করুন</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <!-- Bangla Literature Card (Locked) -->
+        <button id="menu-open-literature" type="button" class="text-left bg-slate-100/80 rounded-3xl border-2 border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-5 opacity-85 hover:opacity-95 transition-opacity cursor-not-allowed">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-2xl bg-slate-300 text-slate-600 flex items-center justify-center text-xl font-bold">
+                🔒
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-600 border border-slate-300">
+                লক করা আছে
+              </span>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-700">বাংলা সাহিত্য</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                গদ্য, কবিতা ও সাহিত্যিক আলোচনার অধ্যায়সমূহ পরবর্তীতে এখানে যুক্ত করা হবে।
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-200 text-xs sm:text-sm font-semibold text-slate-500">
+            <span>শীঘ্রই আসছে</span>
+            <span>🔒</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- In-page Locked Toast -->
+      <div id="menu-lock-toast" class="hidden rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs sm:text-sm font-medium text-amber-900">
+        🔒 বাংলা সাহিত্য মডিউলটি আপাতত লক করা আছে। অনুশীলনের জন্য <strong>বাংলা ব্যাকরণ</strong> মডিউলটি খুলুন।
+      </div>
+    </section>
+
+    <!-- GRAMMAR SUB-MENU (4 Modules) -->
+    <section id="view-grammar-menu" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-2">
+          GED 103 • বাংলা ব্যাকরণ
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">ব্যাকরণ মডিউল নির্বাচন করুন</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">অনুশীলনের জন্য নিচের ৪টি মডিউল থেকে যেকোনো একটি বেছে নিন।</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <button id="gmod-spelling" type="button" class="text-left stat-card bg-white rounded-3xl border-2 border-indigo-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">১</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">ফ্ল্যাশকার্ড ও কুইজ</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">বানান শুদ্ধিকরণ</h3>
+            <p class="text-xs sm:text-sm text-slate-600">অশুদ্ধ-শুদ্ধ শব্দের ফ্ল্যাশকার্ড, এমসিকিউ কুইজ, প্রমিত নিয়ম ও সম্পূর্ণ শব্দতালিকা।</p>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-indigo-600 flex items-center justify-between pt-2 border-t border-slate-100">
+            <span>শুরু করুন</span><span>→</span>
+          </div>
+        </button>
+
+        <button id="gmod-rules" type="button" class="text-left stat-card bg-white rounded-3xl border-2 border-emerald-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">২</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">তৎসম ও অতৎসম</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">বানানের নিয়ম</h3>
+            <p class="text-xs sm:text-sm text-slate-600">তৎসম ৫টি ও অতৎসম ৫টি প্রমিত বাংলা বানানের নিয়ম এবং প্রতিটি নিয়মের ২টি করে উদাহরণ।</p>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-emerald-600 flex items-center justify-between pt-2 border-t border-slate-100">
+            <span>নিয়ম পড়ুন</span><span>→</span>
+          </div>
+        </button>
+
+        <button id="gmod-paragraph" type="button" class="text-left stat-card bg-white rounded-3xl border-2 border-purple-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-purple-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">৩</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200">১১টি অনুচ্ছেদ</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">অপপ্রয়োগ ও শুদ্ধ প্রয়োগ (অনুচ্ছেদ)</h3>
+            <p class="text-xs sm:text-sm text-slate-600">অনুচ্ছেদভিত্তিক অশুদ্ধরূপ ও শুদ্ধরূপ তুলনা এবং উত্তর ঢেকে অনুশীলনের সুবিধা।</p>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-purple-600 flex items-center justify-between pt-2 border-t border-slate-100">
+            <span>অনুশীলন করুন</span><span>→</span>
+          </div>
+        </button>
+
+        <button id="gmod-sentence" type="button" class="text-left stat-card bg-white rounded-3xl border-2 border-amber-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">৪</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">৫০টি বাক্য</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">বাক্য শুদ্ধিকরণ</h3>
+            <p class="text-xs sm:text-sm text-slate-600">৫০টি অশুদ্ধ-শুদ্ধ বাক্যের ফ্ল্যাশকার্ড, এমসিকিউ কুইজ এবং সম্পূর্ণ অনুশীলন শিট।</p>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-amber-700 flex items-center justify-between pt-2 border-t border-slate-100">
+            <span>অনুশীলন করুন</span><span>→</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- GRAMMAR WORKSPACE -->
+    <div id="grammar-workspace" class="hidden">
+    <!-- Top Stats Bar -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div class="stat-card bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-sm">
+        <div class="text-xs text-slate-500">মোট শব্দ</div>
+        <div id="stat-total" class="text-xl font-bold text-slate-900 mt-0.5">০</div>
+      </div>
+      <div class="stat-card bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-sm">
+        <div class="text-xs text-emerald-600 font-medium">আয়ত্ত হয়েছে</div>
+        <div id="stat-mastered" class="text-xl font-bold text-emerald-600 mt-0.5">০</div>
+      </div>
+      <div class="stat-card bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-sm">
+        <div class="text-xs text-amber-600 font-medium">অনুশীলন বাকি</div>
+        <div id="stat-review" class="text-xl font-bold text-amber-600 mt-0.5">০</div>
+      </div>
+      <div class="stat-card bg-gradient-to-br from-indigo-50 to-white rounded-2xl border border-indigo-200/80 p-3.5 shadow-sm">
+        <div class="text-xs text-indigo-700 font-medium">ধারাবাহিক সঠিক</div>
+        <div id="stat-streak" class="text-xl font-bold text-indigo-700 mt-0.5">০</div>
+      </div>
+    </section>
+
+    <!-- FLASHCARD VIEW -->
+    <section id="view-flashcard" class="space-y-5">
+      <!-- Filter & Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white/95 p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="fc-filter" class="text-xs font-semibold text-slate-600">সেট:</label>
+          <select id="fc-filter" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 font-medium text-slate-800 hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors">
+            <option value="all">সব শব্দ (সিটি + বই)</option>
+            <option value="special">★ বিশেষ শব্দগুচ্ছ (সিটি স্পেশাল)</option>
+            <option value="book">প্রমিত বানানের নিয়ম (বই)</option>
+            <option value="review">শুধু ভুল / বাকিগুলো</option>
+          </select>
+          <button id="fc-shuffle" type="button" class="btn-lift text-xs sm:text-sm px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold border border-indigo-200/70">
+            এলোমেলো করুন
+          </button>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+          কার্ড <span id="fc-counter">১ / ১</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden shadow-inner">
+        <div id="fc-progress" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 transition-all duration-300" style="width: 1%"></div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="fc-empty" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center shadow-sm">
+        <p class="text-lg font-bold text-emerald-600 mb-2">দারুণ! এই সেটের সব শব্দ আয়ত্ত হয়ে গেছে।</p>
+        <p class="text-sm text-slate-600 mb-4">আপনি চাইলে সবগুলো কার্ড পুনরায় দেখতে পারেন বা কুইজ দিয়ে নিজেকে যাচাই করতে পারেন।</p>
+        <button id="fc-reset-filter" type="button" class="btn-lift px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">
+          সব কার্ড দেখুন
+        </button>
+      </div>
+
+      <!-- 3D Glowing Flashcard -->
+      <div id="fc-card-wrapper" class="perspective-1000 card-glow-shell card-glow-special">
+        <div id="fc-card" class="relative z-10 w-full min-h-[290px] sm:min-h-[320px] transform-style-3d cursor-pointer select-none">
+          <!-- Front -->
+          <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="fc-front-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                  অশুদ্ধ বানান
+                </span>
+                <span id="fc-special-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                  ★ সিটি স্পেশাল
+                </span>
+              </div>
+              <span id="fc-num-front" class="text-xs font-semibold text-slate-400">#১</span>
+            </div>
+
+            <div class="text-center my-auto py-4">
+              <p class="text-xs sm:text-sm text-slate-500 mb-2">এর শুদ্ধ বানান কী হবে?</p>
+              <div id="fc-wrong-word" class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-wide">
+                অত্যাধিক
+              </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-400 font-medium">
+              উত্তর ও নিয়ম দেখতে কার্ডে ক্লিক করুন (অথবা Space চাপুন)
+            </div>
+          </div>
+
+          <!-- Back -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-50 via-white to-purple-50 rounded-3xl border-2 border-indigo-200 shadow-xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  ✓ শুদ্ধ বানান
+                </span>
+                <span id="fc-special-badge-back" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                  ★ সিটি স্পেশাল
+                </span>
+              </div>
+              <span id="fc-num-back" class="text-xs font-semibold text-slate-400">#১</span>
+            </div>
+
+            <div class="text-center my-auto py-2 space-y-3">
+              <div id="fc-correct-word" class="text-3xl sm:text-5xl font-bold text-emerald-700 tracking-wide">
+                অত্যধিক
+              </div>
+              <p id="fc-note" class="text-xs sm:text-sm text-slate-600">
+                অশুদ্ধ: <span class="line-through text-rose-600">অত্যাধিক</span>
+              </p>
+              <div id="fc-rule-box" class="max-w-lg mx-auto bg-white/90 border border-indigo-100 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-indigo-900 shadow-sm">
+                নিয়ম লোড হচ্ছে...
+              </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-400 font-medium">
+              আবার উল্টাতে ক্লিক করুন
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard Action Buttons -->
+      <div id="fc-controls" class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2">
+          <button id="fc-prev" type="button" class="btn-lift px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 hover:border-indigo-300 shadow-sm">
+            ← পূর্ববর্তী
+          </button>
+          <button id="fc-next" type="button" class="btn-lift px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 hover:border-indigo-300 shadow-sm">
+            পরবর্তী →
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="fc-mark-review" type="button" class="btn-lift px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold hover:bg-amber-100">
+            আবার পড়ব
+          </button>
+          <button id="fc-mark-known" type="button" class="btn-lift px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-semibold hover:from-emerald-700 hover:to-teal-700 shadow-md shadow-emerald-600/20">
+            ✓ পারি (আয়ত্ত)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Quiz Setup -->
+      <div id="quiz-setup" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-lg space-y-5">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">কুইজ শুরু করুন</h2>
+          <p class="text-sm text-slate-600 mt-1">শনিবারের সিটির জন্য সঠিক বানান ও প্রমিত নিয়ম যাচাই করুন।</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="quiz-count" class="block text-xs font-semibold text-slate-600 mb-1.5">প্রশ্নের সংখ্যা</label>
+            <select id="quiz-count" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="10">১০টি প্রশ্ন (দ্রুত অনুশীলন)</option>
+              <option value="20" selected>২০টি প্রশ্ন (স্ট্যান্ডার্ড সিটি)</option>
+              <option value="30">৩০টি প্রশ্ন</option>
+              <option value="50">৫০টি প্রশ্ন</option>
+              <option value="all">সবগুলো শব্দ</option>
+            </select>
+          </div>
+          <div>
+            <label for="quiz-source" class="block text-xs font-semibold text-slate-600 mb-1.5">কোন শব্দ থেকে প্রশ্ন হবে?</label>
+            <select id="quiz-source" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="special">★ বিশেষ শব্দগুচ্ছ (সিটি স্পেশাল)</option>
+              <option value="all">সব শব্দ (সিটি + প্রমিত নিয়ম বই)</option>
+              <option value="book">প্রমিত বানানের নিয়ম (বই)</option>
+              <option value="review">শুধু বাকি / কঠিন শব্দগুলো</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="quiz-start-btn" type="button" class="btn-lift w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold text-sm hover:from-indigo-700 hover:to-violet-700 shadow-md shadow-indigo-500/25">
+          কুইজ শুরু করুন
+        </button>
+      </div>
+
+      <!-- Active Quiz -->
+      <div id="quiz-active" class="hidden space-y-5">
+        <div class="flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-sm font-semibold text-slate-700">
+            প্রশ্ন <span id="quiz-q-num">১ / ২০</span>
+          </div>
+          <div class="text-sm font-bold text-indigo-600">
+            স্কোর: <span id="quiz-score">০</span>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="quiz-progress" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-300" style="width: 5%"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-lg space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">সঠিক বানান নির্বাচন করুন</span>
+            <span id="quiz-badge-source" class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">★ সিটি স্পেশাল</span>
+          </div>
+          <h3 id="quiz-prompt" class="text-lg sm:text-xl font-bold text-slate-900">
+            নিচের কোন বানানটি শুদ্ধ?
+          </h3>
+
+          <div id="quiz-options" class="grid sm:grid-cols-2 gap-3">
+            <!-- Options injected here -->
+          </div>
+
+          <div id="quiz-feedback" class="hidden p-4 rounded-2xl text-sm font-medium space-y-1"></div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button id="quiz-quit-btn" type="button" class="text-xs sm:text-sm text-slate-500 hover:text-slate-800 font-medium">
+              কুইজ বাদ দিন
+            </button>
+            <button id="quiz-next-btn" type="button" class="btn-lift hidden px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 shadow-sm">
+              পরবর্তী প্রশ্ন →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Result -->
+      <div id="quiz-result" class="hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-lg space-y-6">
+        <div class="text-center space-y-2">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-50 to-indigo-50 text-emerald-600 text-2xl font-bold mb-1 border border-emerald-200">
+            ✓
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900">কুইজ সম্পন্ন হয়েছে!</h2>
+          <p id="quiz-result-summary" class="text-base text-slate-600"></p>
+        </div>
+
+        <div id="quiz-mistakes-box" class="hidden space-y-3">
+          <h3 class="text-sm font-bold text-rose-700">যে বানানগুলো ভুল হয়েছে (নিয়মসহ পুনরায় দেখুন):</h3>
+          <div id="quiz-mistakes-list" class="grid sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="quiz-retry-btn" type="button" class="btn-lift px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">
+            নতুন কুইজ দিন
+          </button>
+          <button id="quiz-practice-mistakes" type="button" class="btn-lift hidden px-5 py-2.5 rounded-xl bg-amber-100 text-amber-900 text-sm font-semibold hover:bg-amber-200">
+            ভুলগুলো ফ্ল্যাশকার্ডে দেখুন
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL LIST VIEW -->
+    <section id="view-list" class="hidden space-y-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <input id="list-search" type="search" placeholder="শব্দ বা নিয়ম খুঁজুন (যেমন: অত্যধিক, রেফ, সন্ধি)..." class="flex-1 min-w-[200px] bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <select id="list-source-filter" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">সব শব্দ</option>
+          <option value="special">★ সিটি স্পেশাল</option>
+          <option value="book">প্রমিত নিয়ম (বই)</option>
+        </select>
+        <button id="reset-progress-btn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100 transition-colors">
+          অগ্রগতি রিসেট করুন
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                <th class="py-3 px-4 w-14">নং</th>
+                <th class="py-3 px-4">অশুদ্ধ বানান</th>
+                <th class="py-3 px-4">শুদ্ধ বানান</th>
+                <th class="py-3 px-4">নিয়ম / ব্যাখ্যা</th>
+                <th class="py-3 px-4 w-28 text-right">অবস্থা</th>
+              </tr>
+            </thead>
+            <tbody id="list-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- RULES VIEW -->
+    <section id="view-rules" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">প্রমিত বাংলা বানানের মূল নিয়মাবলি</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">তৎসম ও অতৎসম শব্দের ৫টি করে গুরুত্বপূর্ণ নিয়ম এবং প্রতিটি নিয়মের ২টি করে উদাহরণ।</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Tatsama Rules -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">১</span>
+            <h3 class="text-base sm:text-lg font-bold text-indigo-900">তৎসম শব্দের ৫টি নিয়ম</h3>
+          </div>
+          <div id="rules-tatsama" class="space-y-3"></div>
+        </div>
+
+        <!-- Non-Tatsama Rules -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">২</span>
+            <h3 class="text-base sm:text-lg font-bold text-emerald-900">অতৎসম শব্দের ৫টি নিয়ম</h3>
+          </div>
+          <div id="rules-non-tatsama" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- MODULE 3: PARAGRAPH CORRECTION (অপপ্রয়োগ ও শুদ্ধ প্রয়োগ, অনুচ্ছেদ) -->
+    <section id="view-paragraph" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">অপপ্রয়োগ ও শুদ্ধ প্রয়োগ (অনুচ্ছেদ)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">প্রতিটি অনুচ্ছেদের অশুদ্ধরূপ পড়ে নিজে সংশোধন করার চেষ্টা করুন, তারপর শুদ্ধরূপ মিলিয়ে নিন।</p>
+        </div>
+        <button id="para-toggle-all" type="button" class="btn-lift px-4 py-2 rounded-xl bg-purple-600 text-white text-xs sm:text-sm font-semibold hover:bg-purple-700">
+          সব শুদ্ধরূপ দেখান / লুকান
+        </button>
+      </div>
+      <div id="para-list" class="space-y-4"></div>
+    </section>
+
+    <!-- MODULE 4: SENTENCE CORRECTION (বাক্য শুদ্ধিকরণ) -->
+    <section id="view-sentence" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">বাক্য শুদ্ধিকরণ (৫০টি বাক্য)</h2>
+        </div>
+        <div class="flex items-center bg-slate-100 p-1 rounded-xl gap-1">
+          <button id="sent-tab-fc" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-amber-700 shadow-sm">ফ্ল্যাশকার্ড</button>
+          <button id="sent-tab-quiz" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900">কুইজ (MCQ)</button>
+          <button id="sent-tab-list" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900">সব বাক্য</button>
+        </div>
+      </div>
+
+      <!-- Sentence Flashcard -->
+      <div id="sent-view-fc" class="space-y-4">
+        <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-2xl border border-slate-200 shadow-sm">
+          <button id="sent-shuffle" type="button" class="text-xs sm:text-sm px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold border border-amber-200">এলোমেলো করুন</button>
+          <span class="text-xs sm:text-sm font-semibold text-amber-700">বাক্য <span id="sent-fc-counter">১ / ৫০</span></span>
+        </div>
+        <div class="perspective-1000 card-glow-shell">
+          <div id="sent-fc-card" class="relative z-10 w-full min-h-[240px] transform-style-3d cursor-pointer select-none">
+            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">অশুদ্ধ বাক্য</span>
+                <span id="sent-num-front" class="text-xs font-semibold text-slate-400">#১</span>
+              </div>
+              <div id="sent-wrong-text" class="text-lg sm:text-2xl font-bold text-slate-900 text-center my-auto py-4 leading-relaxed"></div>
+              <div class="text-center text-xs text-slate-400">শুদ্ধ বাক্য দেখতে কার্ডে ক্লিক করুন</div>
+            </div>
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-emerald-50 via-white to-amber-50 rounded-3xl border-2 border-emerald-200 shadow-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">✓ শুদ্ধ বাক্য</span>
+                <span id="sent-num-back" class="text-xs font-semibold text-slate-400">#১</span>
+              </div>
+              <div id="sent-correct-text" class="text-lg sm:text-2xl font-bold text-emerald-800 text-center my-auto py-4 leading-relaxed"></div>
+              <div class="text-center text-xs text-slate-400">আবার উল্টাতে ক্লিক করুন</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <button id="sent-prev" type="button" class="btn-lift px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold">← পূর্ববর্তী</button>
+          <button id="sent-next" type="button" class="btn-lift px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold">পরবর্তী →</button>
+        </div>
+      </div>
+
+      <!-- Sentence Quiz -->
+      <div id="sent-view-quiz" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-semibold text-slate-600">প্রশ্ন <span id="sent-q-num">১ / ১০</span></span>
+            <span class="text-xs sm:text-sm font-bold text-amber-700">স্কোর: <span id="sent-q-score">০</span></span>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-900">নিচের অশুদ্ধ বাক্যটির শুদ্ধরূপ কোনটি?</p>
+          <div id="sent-q-prompt" class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 font-semibold text-sm sm:text-base"></div>
+          <div id="sent-q-options" class="space-y-2.5"></div>
+          <div id="sent-q-feedback" class="hidden p-3.5 rounded-2xl text-sm font-medium"></div>
+          <div class="flex justify-end">
+            <button id="sent-q-next" type="button" class="hidden btn-lift px-5 py-2 rounded-xl bg-amber-600 text-white text-sm font-semibold">পরবর্তী প্রশ্ন →</button>
+            <button id="sent-q-restart" type="button" class="hidden btn-lift px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">আবার কুইজ দিন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sentence List -->
+      <div id="sent-view-list" class="hidden space-y-3">
+        <input id="sent-search" type="search" placeholder="বাক্য খুঁজুন..." class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                <th class="py-3 px-4 w-12">নং</th>
+                <th class="py-3 px-4">অশুদ্ধ বাক্য</th>
+                <th class="py-3 px-4">শুদ্ধ বাক্য</th>
+              </tr>
+            </thead>
+            <tbody id="sent-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- Floating Right-Side Social Dock (shown after unlock) -->
+  <aside id="social-dock" class="hidden fixed right-3 sm:right-4 top-1/2 -translate-y-1/2 z-40 flex flex-col items-end gap-2">
+    <!-- Expandable Social Icons -->
+    <div id="social-dock-items" class="flex flex-col items-center gap-2 bg-white/90 backdrop-blur-md border border-slate-200/90 p-2 rounded-2xl shadow-xl shadow-slate-900/10 transition-all duration-300 origin-right">
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/RahMu23" target="_blank" rel="noopener noreferrer" title="Facebook: RahMu23" class="btn-lift w-10 h-10 rounded-xl bg-[#1877F2] text-white flex items-center justify-center shadow-md shadow-blue-500/25 hover:scale-110 transition-transform" aria-label="Facebook">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+        </svg>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/hm_rahmatullah01/" target="_blank" rel="noopener noreferrer" title="Instagram: @hm_rahmatullah01" class="btn-lift w-10 h-10 rounded-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white flex items-center justify-center shadow-md shadow-pink-500/25 hover:scale-110 transition-transform" aria-label="Instagram">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+
+      <!-- WhatsApp -->
+      <a href="https://wa.me/8801403495628" target="_blank" rel="noopener noreferrer" title="WhatsApp: 01403495628" class="btn-lift w-10 h-10 rounded-xl bg-[#25D366] text-white flex items-center justify-center shadow-md shadow-emerald-500/25 hover:scale-110 transition-transform" aria-label="WhatsApp">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.531.078-1.203.109-1.953-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.703.813 1.984.953.281.141.469.219.547.344.078.125.078.734-.172 1.438z"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Minimize / Expand Toggle Pill -->
+    <button id="social-dock-toggle" type="button" title="সোশ্যাল মেনু ছোট/বড় করুন" class="btn-lift w-10 h-10 rounded-full bg-slate-900/90 text-white border border-indigo-400/40 shadow-lg flex items-center justify-center text-xs font-bold hover:bg-indigo-600 transition-colors" aria-label="সোশ্যাল মেনু টগল">
+      ✕
+    </button>
+  </aside>
+
+  <script>
+    const WORDS = [
+      // Special CT Deck (from বানান শুদ্ধিকরণ.pdf)
+      { id: 1, source: "special", wrong: "অত্যাধিক", correct: "অত্যধিক", distractors: ["অত্যাধিক", "অতধিক", "অত্যধীক"], rule: "যণ্ সন্ধি: অতি + অধিক = অত্যধিক (আ-কার নয়)।" },
+      { id: 2, source: "special", wrong: "অত্যান্ত", correct: "অত্যন্ত", distractors: ["অত্যান্ত", "অতন্ত", "অত্যন্তু"], rule: "যণ্ সন্ধি: অতি + অন্ত = অত্যন্ত (আ-কার হয় না)।" },
+      { id: 3, source: "special", wrong: "অদ্ভূত", correct: "অদ্ভুত", distractors: ["অদ্ভূত", "অদভুত", "অদ্ভূৎ"], rule: "তৎসম শব্দে প্রমিত বানান অনুযায়ী হ্রস্ব উ-কার (অদ্ভুত) হয়।" },
+      { id: 4, source: "special", wrong: "অদ্যপি", correct: "অদ্যাপি", distractors: ["অদ্যপি", "অদ্যাপী", "অদ্দ্যপি"], rule: "স্বরসন্ধি: অদ্য + অপি = অদ্যাপি (অ + অ = আ)।" },
+      { id: 5, source: "special", wrong: "অদ্যবদি", correct: "অদ্যাবধি", distractors: ["অদ্যবদি", "অদ্যবধি", "অদ্যাবদি"], rule: "স্বরসন্ধি: অদ্য + অবধি = অদ্যাবধি।" },
+      { id: 6, source: "special", wrong: "অধঃস্তন", correct: "অধস্তন", distractors: ["অধঃস্তন", "অধঃস্থন", "অধস্তণ"], rule: "বিসর্গ সন্ধি: অধঃ + তন = অধস্তন (বিসর্গ লোপ পেয়ে 'স' হয়)।" },
+      { id: 7, source: "special", wrong: "অধিকরন", correct: "অধিকরণ", distractors: ["অধিকরন", "অধীকরন", "অধীকরণ"], rule: "ণত্ব বিধান: র-এর পর দন্ত্য 'ন' মূর্ধন্য 'ণ' হয়।" },
+      { id: 8, source: "special", wrong: "অধীনস্ত", correct: "অধীনস্থ", distractors: ["অধীনস্ত", "অধিনস্থ", "অধিনস্ত"], rule: "অবস্থান অর্থে তৎসম '-স্থ' প্রত্যয় যুক্ত হয় (অধীন + স্থ)।" },
+      { id: 9, source: "special", wrong: "অধ্যাবসায়", correct: "অধ্যবসায়", distractors: ["অধ্যাবসায়", "অধ্যবাসায়", "অধ্যাবশায়"], rule: "যণ্ সন্ধি: অধি + অবসায় = অধ্যবসায় (আ-কার হয় না)।" },
+      { id: 10, source: "special", wrong: "অধ্যায়ণ", correct: "অধ্যয়ন", distractors: ["অধ্যায়ণ", "অধ্যায়ন", "অধ্যয়ণ"], rule: "অধি + অয়ন = অধ্যয়ন; র/ষ-এর অনুপস্থিতিতে দন্ত্য 'ন' হয়।" },
+      { id: 11, source: "special", wrong: "অন্তঃসত্তা", correct: "অন্তঃসত্ত্বা", distractors: ["অন্তঃসত্তা", "অন্তসত্ত্বা", "অন্তসত্তা"], rule: "সত্ত্ব (সন্তান/সত্তা নয়, অস্তিত্ব/গর্ভস্থ প্রাণী) অর্থে 'সত্ত্বা' (ত-এ ব-ফলা)।" },
+      { id: 12, source: "special", wrong: "অন্তকরণ", correct: "অন্তঃকরণ", distractors: ["অন্তকরণ", "অন্তঃকরন", "অন্তকরন"], rule: "বিসর্গ সন্ধি: অন্তঃ + করণ = অন্তঃকরণ (ক পরে থাকলে বিসর্গ থাকে)।" },
+      { id: 13, source: "special", wrong: "অন্তর্ভূক্ত", correct: "অন্তর্ভুক্ত", distractors: ["অন্তর্ভূক্ত", "অন্তভুক্ত", "অন্তর্ভূক্তু"], rule: "ভুক্ত শব্দের প্রমিত বানানে হ্রস্ব উ-কার হয় (অন্তঃ + ভুক্ত)।" },
+      { id: 14, source: "special", wrong: "অন্তর্মুখি", correct: "অন্তর্মুখী", distractors: ["অন্তর্মুখি", "অন্তমূখী", "অন্তর্মূখী"], rule: "বিশেষণ পদ হিসেবে তৎসম শব্দে দীর্ঘ ঈ-কার (অন্তর্মুখী) হয়।" },
+      { id: 15, source: "special", wrong: "অন্যমনষ্ক", correct: "অন্যমনস্ক", distractors: ["অন্যমনষ্ক", "অন্নমনস্ক", "অন্যমণস্ক"], rule: "মনস্ + ক = মনস্ক (ষত্ব বিধানের আওতায় পড়ে না, দন্ত্য 'স' হয়)।" },
+      { id: 16, source: "special", wrong: "অপসৃয়মান", correct: "অপসৃয়মাণ", distractors: ["অপসৃয়মান", "অপস্রিয়মান", "অপসৃয়মাণা"], rule: "ণত্ব বিধান: ঋ-কার ও 'র'-এর পর 'মাণ' প্রত্যয়ে মূর্ধন্য 'ণ' হয়।" },
+      { id: 17, source: "special", wrong: "অপাংক্তেয়", correct: "অপাঙ্ক্তেয়", distractors: ["অপাংক্তেয়", "অপাঙ্কতেয়", "অপাংক্তেও"], rule: "নিয়ম ১.৪: সন্ধিবদ্ধ না হলে ক-বর্গের পূর্বে 'ং' না হয়ে 'ঙ' হয়।" },
+      { id: 18, source: "special", wrong: "অপেক্ষমান", correct: "অপেক্ষমাণ", distractors: ["অপেক্ষমান", "অপেক্ষ্যমাণ", "অপেক্ষামাণ"], rule: "ণত্ব বিধান: 'ক্ষ' (ক্+ষ্)-এর পর 'মাণ' প্রত্যয়ে মূর্ধন্য 'ণ' হয়।" },
+      { id: 19, source: "special", wrong: "আঁড়াআড়ি", correct: "আড়াআড়ি", distractors: ["আঁড়াআড়ি", "আড়াআড়ী", "আঁড়াআড়ী"], rule: "তদ্ভব শব্দে চন্দ্রবিন্দু নেই এবং নিয়ম ২.১ অনুযায়ী হ্রস্ব ই-কার হয়।" },
+      { id: 20, source: "special", wrong: "আঁড়িপাতা", correct: "আড়িপাতা", distractors: ["আঁড়িপাতা", "আড়ীপাতা", "আঁড়ীপাতা"], rule: "প্রমিত বাংলা বানানে 'আড়ি' শব্দে চন্দ্রবিন্দু হয় না ও ই-কার হয়।" },
+      { id: 21, source: "special", wrong: "আকষ্কিক", correct: "আকস্মিক", distractors: ["আকষ্কিক", "আকষ্মিক", "আকস্মীক"], rule: "অকস্মাৎ + ইক = আকস্মিক (ষ নয়, দন্ত্য 'স' + 'ম')।" },
+      { id: 22, source: "special", wrong: "আকাংখা", correct: "আকাঙ্ক্ষা", distractors: ["আকাংখা", "আকাংক্ষা", "আকাঙ্খা"], rule: "নিয়ম ১.৪: সন্ধিবদ্ধ না হলে 'ঙ' হয় এবং মূল শব্দে 'ক্ষ' থাকে।" },
+      { id: 23, source: "special", wrong: "আকাবাকা", correct: "আঁকাবাঁকা", distractors: ["আকাবাকা", "আঁকাবাকা", "আকাবাঁকা"], rule: "উচ্চারণগত আনুনাসিক ধ্বনির কারণে উভয় অংশে চন্দ্রবিন্দু হয়।" },
+      { id: 24, source: "special", wrong: "তদসংক্রান্ত", correct: "তৎসংক্রান্ত", distractors: ["তদসংক্রান্ত", "তৎসঙ্ক্রান্ত", "তৎসংক্রন্ত"], rule: "ব্যঞ্জনসন্ধি: 'স' পরে থাকায় তদ্-এর 'দ' স্থানে 'ৎ' হয়।" },
+      { id: 25, source: "special", wrong: "তদানুসারে", correct: "তদনুসারে", distractors: ["তদানুসারে", "তদনূসারে", "তদানূসারে"], rule: "তৎ + অনুসারে = তদনুসারে (দ + অ = দ, আ-কার নয়)।" },
+      { id: 26, source: "special", wrong: "তদ্রুপ", correct: "তদ্রূপ", distractors: ["তদ্রুপ", "তদ্‌রুপ", "তদরূপ"], rule: "তৎ + রূপ = তদ্রূপ; 'রূপ' শব্দে সর্বদা দীর্ঘ ঊ-কার হয়।" },
+      { id: 27, source: "special", wrong: "তফাত", correct: "তফাৎ", distractors: ["তফাত", "তফাঁত", "তফাৎত"], rule: "প্রমিত বিদেশি শব্দে শেষের হসন্ত ত-ধ্বনির জন্য খণ্ড-ত (ৎ) ব্যবহৃত হয়।" },
+      { id: 28, source: "special", wrong: "দৃঢ়করণ", correct: "দৃঢ়ীকরণ", distractors: ["দৃঢ়করণ", "দৃঢ়িকরণ", "দৃঢ়ীকরন"], rule: "'করণ' যুক্ত হলে পূর্বপদে অভূততদ্ভাব অর্থে দীর্ঘ ঈ-কার হয় (দৃঢ় + ঈ + করণ)।" },
+      { id: 29, source: "special", wrong: "দৃষ্টিকোন", correct: "দৃষ্টিকোণ", distractors: ["দৃষ্টিকোন", "দৃষ্টীকোণ", "দৃষ্টীকোন"], rule: "তৎসম শব্দ 'কোণ' (দিক/জ্যামিতিক কোণ)-এ মূর্ধন্য 'ণ' হয়।" },
+      { id: 30, source: "special", wrong: "দৃষ্টিভঙ্গী", correct: "দৃষ্টিভঙ্গি", distractors: ["দৃষ্টিভঙ্গী", "দৃষ্টীভঙ্গি", "দৃষ্টিভংগী"], rule: "নিয়ম ১.২: প্রমিত বানানে 'ভঙ্গি' শব্দে কেবল হ্রস্ব ই-কার হয়।" },
+      { id: 31, source: "special", wrong: "দেদীপ্যমাণ", correct: "দেদীপ্যমান", distractors: ["দেদীপ্যমাণ", "দেদিপ্যমান", "দেদীপ্পমান"], rule: "ণত্ব বিধান: র/ষ/ঋ না থাকায় 'মান' প্রত্যয়ে দন্ত্য 'ন' হয়।" },
+      { id: 32, source: "special", wrong: "পিঠস্থান", correct: "পীঠস্থান", distractors: ["পিঠস্থান", "পীঠস্হান", "পিঠস্হান"], rule: "তৎসম 'পীঠ' (আসন/পবিত্র স্থান) শব্দে দীর্ঘ ঈ-কার হয়।" },
+      { id: 33, source: "special", wrong: "পিপিলিকা", correct: "পিপীলিকা", distractors: ["পিপিলিকা", "পীপিলিকা", "পিপিলীকা"], rule: "প্রমিত তৎসম বানান: প্রথমটি হ্রস্ব ই, দ্বিতীয়টি দীর্ঘ ঈ (পিপীলিকা)।" },
+      { id: 34, source: "special", wrong: "পুংখানুপুংখ", correct: "পুঙ্খানুপুঙ্খ", distractors: ["পুংখানুপুংখ", "পুংখানুপুঙ্খ", "পুঙ্খানুপূঙ্খ"], rule: "নিয়ম ১.৪: সন্ধিবদ্ধ না হলে খ-এর পূর্বে 'ং' না হয়ে 'ঙ' হয়।" },
+      { id: 35, source: "special", wrong: "পুজা", correct: "পূজা", distractors: ["পুজা", "পূঁজা", "পুঁজা"], rule: "তৎসম শব্দ 'পূজা'য় দীর্ঘ ঊ-কার হয় (কিন্তু অতৎসম 'পুজো'তে হ্রস্ব উ-কার)।" },
+      { id: 36, source: "special", wrong: "পুণবিবেচনা", correct: "পুনর্বিবেচনা", distractors: ["পুণবিবেচনা", "পূনর্বিবেচনা", "পুনঃবিবেচনা"], rule: "পুনঃ + বিবেচনা = পুনর্বিবেচনা (বিসর্গ স্থানে রেফ ও দন্ত্য 'ন')।" },
+      { id: 37, source: "special", wrong: "পৌনঃপৌনিক", correct: "পৌনঃপুনিক", distractors: ["পৌনঃপৌনিক", "পৌনপুনিক", "পৌনঃপুনীক"], rule: "পুনঃপুন + ইক = পৌনঃপুনিক (দ্বিতীয় অংশে 'পৌ' হয় না)।" },
+      { id: 38, source: "special", wrong: "পৌরহিত্য", correct: "পৌরোহিত্য", distractors: ["পৌরহিত্য", "পৌরহিত", "পৌরোহিত"], rule: "পুরোহিত + য = পৌরোহিত্য (মধ্যের ও-কার অপরিবর্তিত থাকে)।" },
+      { id: 39, source: "special", wrong: "প্রজ্জলন", correct: "প্রজ্বলন", distractors: ["প্রজ্জলন", "প্রজ্জ্বলন", "প্রজ্বলণ"], rule: "প্র + জ্বলন = প্রজ্বলন (একটি 'জ' ও ব-ফলা হয়, দ্বিত্ব হয় না)।" },
+      { id: 40, source: "special", wrong: "প্রজ্জলিত", correct: "প্রজ্বলিত", distractors: ["প্রজ্জলিত", "প্রজ্জ্বলিত", "প্রজ্বলীত"], rule: "প্র + জ্বলিত = প্রজ্বলিত (জ্ব-তে ব-ফলা থাকে, জ-এর দ্বিত্ব হয় না)।" },
+      { id: 41, source: "special", wrong: "বন্টন", correct: "বণ্টন", distractors: ["বন্টন", "বণ্টণ", "বন্টণ"], rule: "তৎসম শব্দে ট-বর্গের পূর্বে যুক্ত নাসিক্যবর্ণ মূর্ধন্য 'ণ' হয়।" },
+      { id: 42, source: "special", wrong: "বন্দোপাধ্যায়", correct: "বন্দ্যোপাধ্যায়", distractors: ["বন্দোপাধ্যায়", "বন্দ্যপাধ্যায়", "বন্দোপধ্যায়"], rule: "বন্দ্য + উপাধ্যায় = বন্দ্যোপাধ্যায় (য-ফলা যুক্ত থাকে)।" },
+      { id: 43, source: "special", wrong: "বয়ষ্ক", correct: "বয়স্ক", distractors: ["বয়ষ্ক", "বয়োস্ক", "বয়ঃস্ক"], rule: "বয়স্ + ক = বয়স্ক (ষ নয়, দন্ত্য 'স' হয়)।" },
+      { id: 44, source: "special", wrong: "বয়োকনিষ্ট", correct: "বয়ঃকনিষ্ঠ", distractors: ["বয়োকনিষ্ট", "বয়ঃকনিষ্ট", "বয়োকনিষ্ঠ"], rule: "বয়ঃ + কনিষ্ঠ = বয়ঃকনিষ্ঠ (ক পরে থাকায় বিসর্গ থাকে ও 'ষ্ঠ' হয়)।" },
+      { id: 45, source: "special", wrong: "ভংগুর", correct: "ভঙ্গুর", distractors: ["ভংগুর", "ভঙ্গূর", "ভংগুড়"], rule: "নিয়ম ১.৪: সন্ধিবদ্ধ না হলে গ-এর পূর্বে 'ঙ' হয় এবং হ্রস্ব উ-কার থাকে।" },
+      { id: 46, source: "special", wrong: "ভনিতা", correct: "ভণিতা", distractors: ["ভনিতা", "ভনীতা", "ভণীত"], rule: "তৎসম 'ভণিতা' শব্দে স্বাভাবিক নিয়মেই মূর্ধন্য 'ণ' হয়।" },
+      { id: 47, source: "special", wrong: "ভবিষ্যৎবাণী", correct: "ভবিষ্যদ্বাণী", distractors: ["ভবিষ্যৎবাণী", "ভবিষ্যদ্বানি", "ভবিষৎবাণী"], rule: "ব্যঞ্জনসন্ধি: ভবিষ্যৎ + বাণী = ভবিষ্যদ্বাণী (ৎ স্থানে দ-ব-ফলা)।" },
+      { id: 48, source: "special", wrong: "ভরনপোষণ", correct: "ভরণপোষণ", distractors: ["ভরনপোষণ", "ভরনপোষন", "ভরণপোষন"], note: "পিডিএফ-এ মুদ্রণত্রুটি হিসেবে 'ভরণপোষ' লেখা আছে; প্রমিত বানান 'ভরণপোষণ'।", rule: "ণত্ব ও ষত্ব বিধান: র-এর পর 'ণ' এবং 'পোষণ'-এ মূর্ধন্য 'ষ' ও 'ণ' হয়।" },
+      { id: 49, source: "special", wrong: "ভুয়সী", correct: "ভূয়সী", distractors: ["ভুয়সী", "ভূয়সি", "ভুয়সি"], rule: "তৎসম শব্দ 'ভূয়সী' (অতিশয়)-তে দীর্ঘ ঊ-কার ও দীর্ঘ ঈ-কার হয়।" },
+      { id: 50, source: "special", wrong: "ভুরিভোজন", correct: "ভূরিভোজন", distractors: ["ভুরিভোজন", "ভূরীভোজন", "ভুরীভোজন"], rule: "তৎসম 'ভূরি' (প্রচুর) শব্দে দীর্ঘ ঊ-কার ও হ্রস্ব ই-কার হয়।" },
+      { id: 51, source: "special", wrong: "লক্ষ্যণীয়", correct: "লক্ষণীয়", distractors: ["লক্ষ্যণীয়", "লক্ষনীয়", "লক্ষ্যনীয়"], rule: "লক্ষণ + ঈয় = লক্ষণীয় (য-ফলা হয় না ও 'ক্ষ'-এর পর মূর্ধন্য 'ণ' হয়)।" },
+      { id: 52, source: "special", wrong: "লঘুকরণ", correct: "লঘূকরণ", distractors: ["লঘুকরণ", "লঘু করণ", "লঘূকরন"], rule: "'করণ' যুক্ত হলে পূর্বপদের উ-কার দীর্ঘ ঊ-কার হয় (লঘু → লঘূকরণ)।" },
+      { id: 53, source: "special", wrong: "লজ্জাস্কর", correct: "লজ্জাকর", distractors: ["লজ্জাস্কর", "লজ্জাস্কড়", "লজ্জাষ্কর"], rule: "লজ্জা + কর = লজ্জাকর (মাঝে স/ষ আগমন হয় না)।" },
+      { id: 54, source: "special", wrong: "লবন", correct: "লবণ", distractors: ["লবন", "লবণণ", "লবোন"], rule: "ণত্ব বিধান: তৎসম 'লবণ' শব্দে স্বভাবতই মূর্ধন্য 'ণ' হয়।" },
+      { id: 55, source: "special", wrong: "লাইব্রেরী", correct: "লাইব্রেরি", distractors: ["লাইব্রেরী", "লাইব্রেড়ী", "লাইব্রেড়ি"], rule: "নিয়ম ২.১: সকল অতৎসম/বিদেশি শব্দে কেবল হ্রস্ব ই-কার ব্যবহৃত হয়।" },
+      { id: 56, source: "special", wrong: "শারীরীক", correct: "শারীরিক", distractors: ["শারীরীক", "শারিরীক", "শারিরিক"], rule: "শরীর + ইক = শারীরিক (ইক-প্রত্যয় যোগে শেষে হ্রস্ব ই-কার হয়)।" },
+      { id: 57, source: "special", wrong: "শাশুড়ী", correct: "শাশুড়ি", distractors: ["শাশুড়ী", "শাঁশুড়ী", "শাশুরি"], rule: "নিয়ম ২.১: তদ্ভব/অতৎসম শব্দে কেবল হ্রস্ব ই-কার ব্যবহৃত হয়।" },
+      { id: 58, source: "special", wrong: "শিক্ষাঙ্গণ", correct: "শিক্ষাঙ্গন", distractors: ["শিক্ষাঙ্গণ", "শিক্ষাংগন", "শিক্ষাংগণ"], note: "পিডিএফ-এ 'শিক্ষাঙ্গণ' ছাপা হয়েছে; প্রমিত বানান 'শিক্ষাঙ্গন'।", rule: "শিক্ষা + অঙ্গন = শিক্ষাঙ্গন ('অঙ্গন' শব্দে দন্ত্য 'ন' হয়)।" },
+      { id: 59, source: "special", wrong: "শিরচ্ছেদ", correct: "শিরশ্ছেদ", distractors: ["শিরচ্ছেদ", "শিরোচ্ছেদ", "শিরঃচ্ছেদ"], rule: "বিসর্গ সন্ধি: শিরঃ + ছেদ = শিরশ্ছেদ (বিসর্গ স্থানে 'শ' হয়)।" },
+      { id: 60, source: "special", wrong: "শিরধার্য", correct: "শিরোধার্য", distractors: ["শিরধার্য", "শিরধার্য্য", "শিরোধার্য্য"], rule: "বিসর্গ সন্ধি: শিরঃ + ধার্য = শিরোধার্য (ও-কার হয়, রেফের পর দ্বিত্ব হয় না)।" },
+      { id: 61, source: "special", wrong: "শিরনাম", correct: "শিরোনাম", distractors: ["শিরনাম", "শীরোনাম", "শিরঃনাম"], rule: "বিসর্গ সন্ধি: শিরঃ + নাম = শিরোনাম (বিসর্গ স্থানে ও-কার হয়)।" },
+      { id: 62, source: "special", wrong: "শিরমণি", correct: "শিরোমণি", distractors: ["শিরমণি", "শিরোমনি", "শিরমনি"], rule: "বিসর্গ সন্ধি: শিরঃ + মণি = শিরোমণি ('মণি'-তে ণ এবং ই-কার)।" },
+      { id: 63, source: "special", wrong: "শুভাকাংখী", correct: "শুভাকাঙ্ক্ষী", distractors: ["শুভাকাংখী", "শুভাকাঙ্খী", "শুভাকাঙ্ক্ষি"], rule: "শুভ + আকাঙ্ক্ষী = শুভাকাঙ্ক্ষী ('ঙ্ক্ষ' যুক্তবর্ণ ও দীর্ঘ ঈ-কার)।" },
+      { id: 64, source: "special", wrong: "শৃংখলা", correct: "শৃঙ্খলা", distractors: ["শৃংখলা", "শৃঙখলা", "শৃংখল"], rule: "নিয়ম ১.৪: সন্ধিবদ্ধ না হলে খ-এর পূর্বে 'ঙ' যুক্ত হয়।" },
+      { id: 65, source: "special", wrong: "শ্বাশত", correct: "শাশ্বত", distractors: ["শ্বাশত", "শাশ্বৎ", "শ্বাশ্বত"], rule: "শশ্বৎ + অ = শাশ্বত (প্রথমে 'শা', পরে 'শ্ব')।" },
+      { id: 66, source: "special", wrong: "শ্রদ্ধাঞ্জলী", correct: "শ্রদ্ধাঞ্জলি", distractors: ["শ্রদ্ধাঞ্জলী", "শ্রদ্ধাঞ্জলিঃ", "শ্রদ্ধান্জলি"], rule: "নিয়ম ১.২: 'অঞ্জলি' গঠিত শব্দে সর্বদা হ্রস্ব ই-কার হয়।" },
+      { id: 67, source: "special", wrong: "শ্রদ্ধাভাজনীয়", correct: "শ্রদ্ধাভাজন", distractors: ["শ্রদ্ধাভাজনীয়", "শ্রদ্ধাভাজণ", "শ্রদ্ধাভাজনয়"], rule: "'ভাজন' অর্থই যোগ্য বা পাত্র; অতিরিক্ত '-ঈয়' প্রত্যয় বাহুল্যদোষ।" },
+      { id: 68, source: "special", wrong: "শ্রদ্ধাষ্পদ", correct: "শ্রদ্ধাস্পদ", distractors: ["শ্রদ্ধাষ্পদ", "শ্রদ্ধাস্পদঃ", "শ্রদ্ধাষ্পদো"], rule: "শ্রদ্ধা + আস্পদ = শ্রদ্ধাস্পদ ('আস্পদ' শব্দে দন্ত্য 'স' হয়)।" },
+      { id: 69, source: "special", wrong: "শ্রমজীবি", correct: "শ্রমজীবী", distractors: ["শ্রমজীবি", "শ্রমজিবি", "শ্রমজিবী"], rule: "ইন্-প্রত্যয়ান্ত 'জীবী' শব্দে দীর্ঘ ঈ-কার হয় (শ্রমজীবী, বুদ্ধিজীবী)।" },
+      { id: 70, source: "special", wrong: "সদ্যজাত", correct: "সদ্যোজাত", distractors: ["সদ্যজাত", "সদ্যঃজাত", "সদ্যজাতা"], rule: "বিসর্গ সন্ধি: সদ্যঃ + জাত = সদ্যোজাত (বিসর্গ স্থানে ও-কার)।" },
+      { id: 71, source: "special", wrong: "সদ্যস্নাত", correct: "সদ্যঃস্নাত", distractors: ["সদ্যস্নাত", "সদ্যোস্নাত", "সদ্যস্ণাত"], rule: "বিসর্গ সন্ধি: 'স' পরে থাকায় সদ্যঃ শব্দের বিসর্গ অপরিবর্তিত থাকে।" },
+      { id: 72, source: "special", wrong: "সনাক্ত", correct: "শনাক্ত", distractors: ["সনাক্ত", "সণাক্ত", "শণাক্ত"], rule: "প্রমিত বিদেশি শব্দ: 'শনাক্ত' বানানে তালব্য 'শ' হয়।" },
+      { id: 73, source: "special", wrong: "সন্মান", correct: "সম্মান", distractors: ["সন্মান", "সম্মাণ", "সণ্মান"], rule: "ব্যঞ্জনসন্ধি: সম্ + মান = সম্মান (ম্ + ম = ম্ম)।" },
+      { id: 74, source: "special", wrong: "সন্মানিত", correct: "সম্মানিত", distractors: ["সন্মানিত", "সন্মানীত", "সম্মানীত"], note: "পিডিএফ-এ 'সম্মানীত' লেখা আছে; বাংলা একাডেমি প্রমিত বানান 'সম্মানিত'।", rule: "সম্মান + ইত = সম্মানিত (সম্মান-এ 'ম্ম' এবং '-ইত' প্রত্যয়ে হ্রস্ব ই-কার)।" },
+      { id: 75, source: "special", wrong: "সন্মুখ", correct: "সম্মুখ", distractors: ["সন্মুখ", "সম্মূখ", "সন্মূখ"], rule: "সম্ + মুখ = সম্মুখ (ম্ + ম = ম্ম এবং হ্রস্ব উ-কার)।" },
+      { id: 76, source: "special", wrong: "সন্মেলন", correct: "সম্মেলন", distractors: ["সন্মেলন", "সম্মেলণ", "সন্মেলণ"], rule: "সম্ + মেলন = সম্মেলন (ম্ + ম = ম্ম)।" },
+      { id: 77, source: "special", wrong: "সমীচিন", correct: "সমীচীন", distractors: ["সমীচিন", "সমিচীন", "সমিচিন"], rule: "তৎসম শব্দ 'সমীচীন'-এ উভয় স্থানেই দীর্ঘ ঈ-কার হয়।" },
+      { id: 78, source: "special", wrong: "স্বস্ত্রীক", correct: "সস্ত্রীক", distractors: ["স্বস্ত্রীক", "সস্ত্রিক", "স্বস্ত্রিক"], rule: "'সহিত/সঙ্গে' অর্থে 'স-' উপসর্গ হয় (স + স্ত্রীক = সস্ত্রীক; 'স্ব' নয়)।" },
+      { id: 79, source: "special", wrong: "স্বাতন্ত্র", correct: "স্বাতন্ত্র্য", distractors: ["স্বাতন্ত্র", "স্বাতন্ত্রতা", "সাতন্ত্র্য"], rule: "স্বতন্ত্র + য = স্বাতন্ত্র্য (শেষে 'য'-ফলা থাকে)।" },
+      { id: 80, source: "special", wrong: "স্বাধীকার", correct: "স্বাধিকার", distractors: ["স্বাধীকার", "স্বাধীকাড়", "সাধিকার"], rule: "স্ব + অধিকার = স্বাধিকার ('অধিকার' শব্দে হ্রস্ব ই-কার)।" },
+      { id: 81, source: "special", wrong: "স্বায়ত্বশাসন", correct: "স্বায়ত্তশাসন", distractors: ["স্বায়ত্বশাসন", "স্বায়ত্তশাসণ", "সায়ত্তশাসন"], rule: "স্ব + আয়ত্ত = স্বায়ত্ত ('আয়ত্ত' বানানে ত-এ ত-ফলা, ব-ফলা নয়)।" },
+      { id: 82, source: "special", wrong: "স্মরন", correct: "স্মরণ", distractors: ["স্মরন", "স্বরণ", "স্বরন"], rule: "ণত্ব বিধান: র-এর পর মূর্ধন্য 'ণ' হয়।" },
+      { id: 83, source: "special", wrong: "স্রোতঃস্বতী", correct: "স্রোতস্বতী", distractors: ["স্রোতঃস্বতী", "স্রোতস্বতি", "স্রোতঃস্বতি"], rule: "স্রোতস্ + বতী = স্রোতস্বতী (মাঝে বিসর্গ হয় না)।" },
+      { id: 84, source: "special", wrong: "হীনমন্যতা", correct: "হীনম্মন্যতা", distractors: ["হীনমন্যতা", "হিনম্মন্যতা", "হীনম্মন্যটা"], rule: "হীনম্মন্য + তা = হীনম্মন্যতা ('ম'-এ ম-ফলা থাকে)।" },
+      { id: 85, source: "special", wrong: "হৃদপিণ্ড", correct: "হৃৎপিণ্ড", distractors: ["হৃদপিণ্ড", "হৃৎপিন্ড", "হৃদপিন্ড"], rule: "প পরে থাকলে হৃদ্-এর দ স্থানে 'ৎ' হয় (হৃৎপিণ্ড)।" },
+      { id: 86, source: "special", wrong: "হৃদস্পন্দন", correct: "হৃৎস্পন্দন", distractors: ["হৃদস্পন্দন", "হৃৎস্পন্দণ", "হৃদস্পন্দণ"], rule: "স পরে থাকলে হৃদ্-এর দ স্থানে 'ৎ' হয় (হৃৎস্পন্দন)।" },
+      { id: 87, source: "special", wrong: "হৃৎরোগ", correct: "হৃদরোগ", distractors: ["হৃৎরোগ", "হৃদয়রোগ", "হৃৎরোগী"], rule: "ঘোষধ্বনি 'র' পরে থাকায় হৃৎ নয়, 'হৃদ' (হৃদরোগ) হয়।" },
+      { id: 88, source: "special", wrong: "ভৌগলিক", correct: "ভৌগোলিক", distractors: ["ভৌগলিক", "ভৌগোলীক", "ভৌগলীক"], rule: "ভূগোল + ইক = ভৌগোলিক (ও-কার অপরিবর্তিত থাকে)।" },
+      { id: 89, source: "special", wrong: "ভ্রমন", correct: "ভ্রমণ", distractors: ["ভ্রমন", "ভ্রোমণ", "ভ্রোমন"], rule: "ণত্ব বিধান: র-ফলার পর মূর্ধন্য 'ণ' হয়।" },
+      { id: 90, source: "special", wrong: "ভ্রাম্যমান", correct: "ভ্রাম্যমাণ", distractors: ["ভ্রাম্যমান", "ভ্রাম্যমাণা", "ভ্রামমান"], rule: "ণত্ব বিধান: র-ফলার পর 'মান' প্রত্যয়ে মূর্ধন্য 'ণ' হয়।" },
+
+      // Book Deck (from প্রমিত বাংলা বানানের নিয়ম বই)
+      { id: 91, source: "book", wrong: "কিংবদন্তী", correct: "কিংবদন্তি", distractors: ["কিংবদন্তী", "কিংবদম্তি", "কীংবদন্তি"], rule: "নিয়ম ১.২: যেসব তৎসম শব্দে ই/ঈ উভয় শুদ্ধ, সেখানে কেবল হ্রস্ব ই-কার হবে।" },
+      { id: 92, source: "book", wrong: "তরণী", correct: "তরণি", distractors: ["তরণী", "তরনী", "তরনি"], rule: "নিয়ম ১.২: বিকল্প থাকলেও প্রমিত তৎসম বানানে হ্রস্ব ই-কার (তরণি) হবে।" },
+      { id: 93, source: "book", wrong: "ধমনী", correct: "ধমনি", distractors: ["ধমনী", "ধমণী", "ধমণি"], rule: "নিয়ম ১.২: বিকল্প থাকলেও প্রমিত তৎসম বানানে হ্রস্ব ই-কার (ধমনি) হবে।" },
+      { id: 94, source: "book", wrong: "ধরণী", correct: "ধরণি", distractors: ["ধরণী", "ধরনী", "ধরনি"], rule: "নিয়ম ১.২: প্রমিত তৎসম বানানে কেবল হ্রস্ব ই-কার (ধরণি) ব্যবহৃত হয়।" },
+      { id: 95, source: "book", wrong: "পদবী", correct: "পদবি", distractors: ["পদবী", "পদবিঃ", "পদ্বী"], rule: "নিয়ম ১.২: তৎসম শব্দে বিকল্প থাকলে কেবল হ্রস্ব ই-কার (পদবি) হবে।" },
+      { id: 96, source: "book", wrong: "সূচীপত্র", correct: "সূচিপত্র", distractors: ["সূচীপত্র", "সুচিপত্র", "সুচীপত্র"], rule: "নিয়ম ১.২: প্রমিত বানানে 'সূচি'তে হ্রস্ব ই-কার (সূচিপত্র) হবে।" },
+      { id: 97, source: "book", wrong: "ঊষা", correct: "উষা", distractors: ["ঊষা", "উশা", "ঊশা"], rule: "নিয়ম ১.২: যেসব তৎসম শব্দে উ/ঊ উভয় শুদ্ধ, সেখানে কেবল উ-কার (উষা) হবে।" },
+      { id: 98, source: "book", wrong: "অর্জ্জন", correct: "অর্জন", distractors: ["অর্জ্জন", "অর্জণ", "অর্জনঃ"], rule: "নিয়ম ১.৩: রেফের পর ব্যঞ্জনবর্ণের দ্বিত্ব হবে না।" },
+      { id: 99, source: "book", wrong: "ঊর্দ্ধ", correct: "ঊর্ধ্ব", distractors: ["ঊর্দ্ধ", "উর্ধ্ব", "ঊর্ধ"], rule: "নিয়ম ১.৩: রেফের পর ব্যঞ্জনবর্ণের দ্বিত্ব হবে না (ঊর্ধ্ব)।" },
+      { id: 100, source: "book", wrong: "কর্ম্ম", correct: "কর্ম", distractors: ["কর্ম্ম", "করম", "কৰ্ম্ম"], rule: "নিয়ম ১.৩: রেফের পর ব্যঞ্জনবর্ণের দ্বিত্ব হবে না।" },
+      { id: 101, source: "book", wrong: "কার্ত্তিক", correct: "কার্তিক", distractors: ["কার্ত্তিক", "কার্তীক", "কার্ত্তীক"], rule: "নিয়ম ১.৩: রেফের পর ব্যঞ্জনবর্ণের দ্বিত্ব হবে না।" },
+      { id: 102, source: "book", wrong: "কার্য্য", correct: "কার্য", distractors: ["কার্য্য", "কার্যঃ", "কার্জ"], rule: "নিয়ম ১.৩: রেফের পর ব্যঞ্জনবর্ণের দ্বিত্ব হবে না।" },
+      { id: 103, source: "book", wrong: "বার্দ্ধক্য", correct: "বার্ধক্য", distractors: ["বার্দ্ধক্য", "বার্ধক্ক", "বার্দ্ধক্ক"], rule: "নিয়ম ১.৩: রেফের পর ব্যঞ্জনবর্ণের দ্বিত্ব হবে না।" },
+      { id: 104, source: "book", wrong: "মূর্চ্ছা", correct: "মূর্ছা", distractors: ["মূর্চ্ছা", "মুর্ছা", "মুর্চ্ছা"], rule: "নিয়ম ১.৩: রেফের পর ব্যঞ্জনবর্ণের দ্বিত্ব হবে না।" },
+      { id: 105, source: "book", wrong: "সূর্য্য", correct: "সূর্য", distractors: ["সূর্য্য", "সুর্য", "সুর্য্য"], rule: "নিয়ম ১.৩: রেফের পর ব্যঞ্জনবর্ণের দ্বিত্ব হবে না।" },
+      { id: 106, source: "book", wrong: "অহঙ্কার", correct: "অহংকার", distractors: ["অহঙ্কার", "অহংঙ্কার", "অহংকাড়"], rule: "নিয়ম ১.৪: সন্ধির ক্ষেত্রে ক খ গ ঘ পরে থাকলে পূর্বপদের ম্ স্থানে অনুস্বার 'ং' হয়।" },
+      { id: 107, source: "book", wrong: "ভয়ঙ্কর", correct: "ভয়ংকর", distractors: ["ভয়ঙ্কর", "ভয়ঙ্কড়", "ভয়ংকরঃ"], rule: "নিয়ম ১.৪: সন্ধিতে 'ক' পরে থাকায় পূর্বপদের ম্ স্থানে অনুস্বার 'ং' হয়।" },
+      { id: 108, source: "book", wrong: "সঙ্গীত", correct: "সংগীত", distractors: ["সঙ্গীত", "সংগিত", "সঙ্গিত"], rule: "নিয়ম ১.৪: সন্ধিতে 'গ' পরে থাকায় পূর্বপদের ম্ স্থানে অনুস্বার 'ং' হয়।" },
+      { id: 109, source: "book", wrong: "অংক", correct: "অঙ্ক", distractors: ["অংক", "অঙ্কো", "অঙ্কো"], rule: "নিয়ম ১.৪: সন্ধিবদ্ধ না হলে ক-বর্গের পূর্বে 'ং' না হয়ে 'ঙ' হয়।" },
+      { id: 110, source: "book", wrong: "কৃতীত্ব", correct: "কৃতিত্ব", distractors: ["কৃতীত্ব", "কৃতিৎত্ব", "কৃতীত্ম"], rule: "নিয়ম ১.৫: ইন্-প্রত্যয়ান্ত শব্দের সঙ্গে '-ত্ব' প্রত্যয় যুক্ত হলে হ্রস্ব ই-কার হয়।" },
+      { id: 111, source: "book", wrong: "দায়ীত্ব", correct: "দায়িত্ব", distractors: ["দায়ীত্ব", "দায়িত্ম", "দাইত্ব"], rule: "নিয়ম ১.৫: ইন্-প্রত্যয়ান্ত শব্দের সঙ্গে '-ত্ব' যুক্ত হলে হ্রস্ব ই-কার হয়।" },
+      { id: 112, source: "book", wrong: "প্রতিযোগীতা", correct: "প্রতিযোগিতা", distractors: ["প্রতিযোগীতা", "প্রতিজোগিতা", "প্রতীযোগিতা"], rule: "নিয়ম ১.৫: ইন্-প্রত্যয়ান্ত শব্দের সঙ্গে '-তা' প্রত্যয় যুক্ত হলে হ্রস্ব ই-কার হয়।" },
+      { id: 113, source: "book", wrong: "মন্ত্রীত্ব", correct: "মন্ত্রিত্ব", distractors: ["মন্ত্রীত্ব", "মন্তিত্ব", "মন্ত্রীৎত্ব"], rule: "নিয়ম ১.৫: ইন্-প্রত্যয়ান্ত শব্দের সঙ্গে '-ত্ব' যুক্ত হলে হ্রস্ব ই-কার হয়।" },
+      { id: 114, source: "book", wrong: "সহযোগীতা", correct: "সহযোগিতা", distractors: ["সহযোগীতা", "সহজোগিতা", "সহযোগীতাঃ"], rule: "নিয়ম ১.৫: ইন্-প্রত্যয়ান্ত শব্দের সঙ্গে '-তা' যুক্ত হলে হ্রস্ব ই-কার হয়।" },
+      { id: 115, source: "book", wrong: "কার্যতঃ", correct: "কার্যত", distractors: ["কার্যতঃ", "কার্য্যত", "কার্য্যতঃ"], rule: "নিয়ম ১.৬: শব্দের শেষে বিসর্গ (ঃ) থাকবে না।" },
+      { id: 116, source: "book", wrong: "ক্রমশঃ", correct: "ক্রমশ", distractors: ["ক্রমশঃ", "ক্রমস", "ক্রমশো"], rule: "নিয়ম ১.৬: শব্দের শেষে বিসর্গ (ঃ) থাকবে না।" },
+      { id: 117, source: "book", wrong: "প্রধানতঃ", correct: "প্রধানত", distractors: ["প্রধানতঃ", "প্রধানতো", "প্রধানতৎ"], rule: "নিয়ম ১.৬: শব্দের শেষে বিসর্গ (ঃ) থাকবে না।" },
+      { id: 118, source: "book", wrong: "মূলতঃ", correct: "মূলত", distractors: ["মূলতঃ", "মুলত", "মুলতঃ"], rule: "নিয়ম ১.৬: শব্দের শেষে বিসর্গ (ঃ) থাকবে না।" },
+      { id: 119, source: "book", wrong: "দুঃস্থ", correct: "দুস্থ", distractors: ["দুঃস্থ", "দূস্থ", "দূঃস্থ"], rule: "নিয়ম ১.৬: প্রমিত বানানে শব্দমধ্যস্থ বিসর্গ বর্জিত রূপ গৃহীত হয়।" },
+      { id: 120, source: "book", wrong: "নিঃশ্বাস", correct: "নিশ্বাস", distractors: ["নিঃশ্বাস", "নীঃশ্বাস", "নিশাস"], rule: "নিয়ম ১.৬: প্রমিত বানানে শব্দমধ্যস্থ বিসর্গ বর্জিত রূপ (নিশ্বাস) গৃহীত হয়।" },
+      { id: 121, source: "book", wrong: "আরবী", correct: "আরবি", distractors: ["আরবী", "আড়বী", "আড়বি"], rule: "নিয়ম ২.১: সকল অতৎসম/বিদেশি শব্দে কেবল হ্রস্ব ই-কার ব্যবহৃত হয়।" },
+      { id: 122, source: "book", wrong: "ইংরেজী", correct: "ইংরেজি", distractors: ["ইংরেজী", "ইংরেজীঃ", "ইংরেজিঃ"], rule: "নিয়ম ২.১: সকল অতৎসম/বিদেশি শব্দে কেবল হ্রস্ব ই-কার ব্যবহৃত হয়।" },
+      { id: 123, source: "book", wrong: "সরকারী", correct: "সরকারি", distractors: ["সরকারী", "সরকাড়ী", "শরকারি"], rule: "নিয়ম ২.১: অতৎসম শব্দে কেবল হ্রস্ব ই-কার ব্যবহৃত হয়।" },
+      { id: 124, source: "book", wrong: "বাড়ী", correct: "বাড়ি", distractors: ["বাড়ী", "বাঁড়ি", "বাড়িঃ"], rule: "নিয়ম ২.১: তদ্ভব/অতৎসম শব্দে কেবল হ্রস্ব ই-কার ব্যবহৃত হয়।" },
+      { id: 125, source: "book", wrong: "বাঙালী", correct: "বাঙালি", distractors: ["বাঙালী", "বাঙ্গালী", "বাংগালি"], rule: "নিয়ম ২.১ ও ২.৪: 'ং'-এর সঙ্গে স্বর যুক্ত হলে 'ঙ' হয় এবং অতৎসম শব্দে ই-কার হয়।" },
+      { id: 126, source: "book", wrong: "রঙ্গিন", correct: "রঙিন", distractors: ["রঙ্গিন", "রঙীন", "রংগীন"], rule: "নিয়ম ২.৪: অনুস্বারের (ং) সঙ্গে স্বর যুক্ত হলে 'ঙ' হয়।" },
+      { id: 127, source: "book", wrong: "ঝর্ণা", correct: "ঝরনা", distractors: ["ঝর্ণা", "ঝরনাঃ", "ঝর্না"], rule: "নিয়ম ২.৭: অতৎসম শব্দের বানানে মূর্ধন্য 'ণ' ব্যবহার করা হয় না।" },
+      { id: 128, source: "book", wrong: "ধরণ", correct: "ধরন", distractors: ["ধরণ", "ধরনঃ", "ধরোণ"], rule: "নিয়ম ২.৭: অতৎসম শব্দ 'ধরন'-এ মূর্ধন্য 'ণ' ব্যবহার করা হয় না।" },
+      { id: 129, source: "book", wrong: "রাণী", correct: "রানি", distractors: ["রাণী", "রানী", "রাণি"], rule: "নিয়ম ২.১ ও ২.৭: অতৎসম শব্দে দন্ত্য 'ন' ও হ্রস্ব ই-কার হয়।" },
+      { id: 130, source: "book", wrong: "ঠাণ্ডা", correct: "ঠান্ডা", distractors: ["ঠাণ্ডা", "ঠান্ডাঃ", "ঠাংডা"], rule: "নিয়ম ২.৭: অতৎসম শব্দে ট ঠ ড ঢ-এর আগে কেবল দন্ত্য 'ন' হয়।" },
+      { id: 131, source: "book", wrong: "পোষাক", correct: "পোশাক", distractors: ["পোষাক", "পোসাক", "পোশাকঃ"], rule: "নিয়ম ২.৮: বিদেশি শব্দের ক্ষেত্রে 'ষ' ব্যবহারের প্রয়োজন নেই।" },
+      { id: 132, source: "book", wrong: "জিনিষ", correct: "জিনিস", distractors: ["জিনিষ", "জীনিস", "জীনিষ"], rule: "নিয়ম ২.৮: বিদেশি শব্দে 'ষ' ব্যবহার হয় না, দন্ত্য 'স' হয়।" },
+      { id: 133, source: "book", wrong: "ষ্টেশন", correct: "স্টেশন", distractors: ["ষ্টেশন", "স্টেসন", "ষ্টেসন"], rule: "নিয়ম ২.৮: ইংরেজি 's' ধ্বনির জন্য 'স' এবং '-tion'-এর জন্য 'শ' ব্যবহৃত হয়।" },
+      { id: 134, source: "book", wrong: "করিনি", correct: "করিনি", distractors: ["করি নি", "করীনী", "করি নী"], note: "'না' স্বতন্ত্র পদ (করি না), কিন্তু 'নি' সমাসবদ্ধ।", rule: "নিয়ম ৩.৩: না-বাচক 'না' স্বতন্ত্র পদ হিসেবে এবং 'নি' সমাসবদ্ধ হিসেবে যুক্ত হয়।" }
+    ];
+    // Fix item 134 prompt word so it shows an incorrect form
+    WORDS[WORDS.length - 1].wrong = "করি নি";
+
+    const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+    function toBn(n) {
+      return String(n).replace(/\d/g, d => BN_DIGITS[Number(d)]);
+    }
+
+    // Persistent mastered IDs & streak
+    let masteredIds = new Set();
+    let streak = 0;
+    try {
+      const saved = localStorage.getItem('banan_mastered_v2');
+      if (saved) masteredIds = new Set(JSON.parse(saved));
+      const savedStreak = localStorage.getItem('banan_streak_v2');
+      if (savedStreak) streak = Number(savedStreak) || 0;
+    } catch (_) {}
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('banan_mastered_v2', JSON.stringify(Array.from(masteredIds)));
+        localStorage.setItem('banan_streak_v2', String(streak));
+      } catch (_) {}
+      updateStats();
+      renderList();
+    }
+
+    function updateStats() {
+      document.getElementById('stat-total').textContent = toBn(WORDS.length);
+      document.getElementById('stat-mastered').textContent = toBn(masteredIds.size);
+      document.getElementById('stat-review').textContent = toBn(WORDS.length - masteredIds.size);
+      document.getElementById('stat-streak').textContent = toBn(streak);
+    }
+
+    // Tabs
+    const tabFlashcard = document.getElementById('tab-flashcard');
+    const tabQuiz = document.getElementById('tab-quiz');
+    const tabList = document.getElementById('tab-list');
+    const tabRules = document.getElementById('tab-rules');
+    const viewFlashcard = document.getElementById('view-flashcard');
+    const viewQuiz = document.getElementById('view-quiz');
+    const viewList = document.getElementById('view-list');
+    const viewRules = document.getElementById('view-rules');
+
+    function switchTab(tab) {
+      const tabs = [
+        [tabFlashcard, viewFlashcard, 'flashcard'],
+        [tabQuiz, viewQuiz, 'quiz'],
+        [tabList, viewList, 'list'],
+        [tabRules, viewRules, 'rules']
+      ];
+      tabs.forEach(([btn, view, name]) => {
+        if (name === tab) {
+          btn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+          view.classList.remove('hidden');
+        } else {
+          btn.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
+          btn.classList.add('text-slate-600');
+          view.classList.add('hidden');
+        }
+      });
+    }
+
+    const viewMenu = document.getElementById('view-menu');
+    const grammarWorkspace = document.getElementById('grammar-workspace');
+    const grammarNav = document.getElementById('grammar-nav');
+    const btnBackMenu = document.getElementById('btn-back-menu');
+    const headerTitle = document.getElementById('header-title');
+    const headerSubtitle = document.getElementById('header-subtitle');
+    const lockToast = document.getElementById('menu-lock-toast');
+
+    const viewGrammarMenu = document.getElementById('view-grammar-menu');
+    const viewParagraph = document.getElementById('view-paragraph');
+    const viewSentence = document.getElementById('view-sentence');
+    const btnBackGrammar = document.getElementById('btn-back-grammar');
+
+    function hideAllGrammarViews() {
+      viewGrammarMenu.classList.add('hidden');
+      grammarWorkspace.classList.add('hidden');
+      grammarNav.classList.add('hidden');
+      viewParagraph.classList.add('hidden');
+      viewSentence.classList.add('hidden');
+    }
+
+    function openGrammar() {
+      viewMenu.classList.add('hidden');
+      hideAllGrammarViews();
+      viewGrammarMenu.classList.remove('hidden');
+      btnBackMenu.classList.remove('hidden');
+      btnBackGrammar.classList.add('hidden');
+      headerTitle.textContent = 'বাংলা ব্যাকরণ — GED 103';
+      headerSubtitle.textContent = 'Functional Bengali • ব্যাকরণ মডিউলসমূহ';
+      lockToast.classList.add('hidden');
+    }
+
+    function openMenu() {
+      hideAllGrammarViews();
+      btnBackMenu.classList.add('hidden');
+      btnBackGrammar.classList.add('hidden');
+      viewMenu.classList.remove('hidden');
+      headerTitle.textContent = 'Functional Bengali (GED 103)';
+      headerSubtitle.textContent = 'কোর্স মেনু • বাংলা ব্যাকরণ ও বাংলা সাহিত্য';
+    }
+
+    function openGrammarModule(mod) {
+      hideAllGrammarViews();
+      btnBackMenu.classList.add('hidden');
+      btnBackGrammar.classList.remove('hidden');
+      if (mod === 'spelling') {
+        grammarWorkspace.classList.remove('hidden');
+        grammarNav.classList.remove('hidden');
+        document.getElementById('grammar-workspace').querySelector('section').classList.remove('hidden');
+        switchTab('flashcard');
+        headerTitle.textContent = 'বানান শুদ্ধিকরণ';
+        headerSubtitle.textContent = 'বাংলা ব্যাকরণ • ফ্ল্যাশকার্ড, কুইজ ও তালিকা';
+      } else if (mod === 'rules') {
+        grammarWorkspace.classList.remove('hidden');
+        document.getElementById('grammar-workspace').querySelector('section').classList.add('hidden');
+        switchTab('rules');
+        headerTitle.textContent = 'বানানের নিয়ম';
+        headerSubtitle.textContent = 'বাংলা ব্যাকরণ • তৎসম ৫টি ও অতৎসম ৫টি নিয়ম';
+      } else if (mod === 'paragraph') {
+        viewParagraph.classList.remove('hidden');
+        headerTitle.textContent = 'অপপ্রয়োগ ও শুদ্ধ প্রয়োগ (অনুচ্ছেদ)';
+        headerSubtitle.textContent = 'বাংলা ব্যাকরণ • ১১টি অনুচ্ছেদ';
+      } else if (mod === 'sentence') {
+        viewSentence.classList.remove('hidden');
+        headerTitle.textContent = 'বাক্য শুদ্ধিকরণ';
+        headerSubtitle.textContent = 'বাংলা ব্যাকরণ • ৫০টি বাক্যের অনুশীলন';
+      }
+    }
+
+    document.getElementById('menu-open-grammar').addEventListener('click', openGrammar);
+    document.getElementById('menu-open-literature').addEventListener('click', () => {
+      lockToast.classList.remove('hidden');
+    });
+    btnBackMenu.addEventListener('click', openMenu);
+    btnBackGrammar.addEventListener('click', openGrammar);
+    document.getElementById('gmod-spelling').addEventListener('click', () => openGrammarModule('spelling'));
+    document.getElementById('gmod-rules').addEventListener('click', () => openGrammarModule('rules'));
+    document.getElementById('gmod-paragraph').addEventListener('click', () => openGrammarModule('paragraph'));
+    document.getElementById('gmod-sentence').addEventListener('click', () => openGrammarModule('sentence'));
+
+    tabFlashcard.addEventListener('click', () => switchTab('flashcard'));
+    tabQuiz.addEventListener('click', () => switchTab('quiz'));
+    tabList.addEventListener('click', () => switchTab('list'));
+    tabRules.addEventListener('click', () => switchTab('rules'));
+
+    // FLASHCARD LOGIC
+    let fcDeck = [...WORDS];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    const fcCard = document.getElementById('fc-card');
+    const fcCardWrapper = document.getElementById('fc-card-wrapper');
+    const fcControls = document.getElementById('fc-controls');
+    const fcEmpty = document.getElementById('fc-empty');
+    const fcFilter = document.getElementById('fc-filter');
+
+    function getFilteredWords(filterVal) {
+      if (filterVal === 'review') return WORDS.filter(w => !masteredIds.has(w.id));
+      if (filterVal === 'special') return WORDS.filter(w => w.source === 'special');
+      if (filterVal === 'book') return WORDS.filter(w => w.source === 'book');
+      return [...WORDS];
+    }
+
+    function applyFcFilter(shuffle = false) {
+      fcDeck = getFilteredWords(fcFilter.value);
+      if (shuffle) {
+        for (let i = fcDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+        }
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      fcCard.classList.remove('rotate-y-180');
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (fcDeck.length === 0) {
+        fcEmpty.classList.remove('hidden');
+        fcCardWrapper.classList.add('hidden');
+        fcControls.classList.add('hidden');
+        document.getElementById('fc-counter').textContent = '০ / ০';
+        document.getElementById('fc-progress').style.width = '0%';
+        return;
+      }
+      fcEmpty.classList.add('hidden');
+      fcCardWrapper.classList.remove('hidden');
+      fcControls.classList.remove('hidden');
+
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = fcDeck.length - 1;
+
+      const item = fcDeck[fcIndex];
+      const isSpecial = item.source === 'special';
+      fcCardWrapper.classList.toggle('card-glow-special', isSpecial);
+
+      const badgeText = isSpecial ? '★ সিটি স্পেশাল' : 'প্রমিত নিয়ম (বই)';
+      const badgeClass = isSpecial
+        ? 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200'
+        : 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200';
+
+      const bFront = document.getElementById('fc-special-badge');
+      const bBack = document.getElementById('fc-special-badge-back');
+      bFront.textContent = badgeText;
+      bFront.className = badgeClass;
+      bBack.textContent = badgeText;
+      bBack.className = badgeClass;
+
+      document.getElementById('fc-num-front').textContent = `#${toBn(item.id)}`;
+      document.getElementById('fc-num-back').textContent = `#${toBn(item.id)}`;
+      document.getElementById('fc-wrong-word').textContent = item.wrong;
+      document.getElementById('fc-correct-word').textContent = item.correct;
+
+      const noteEl = document.getElementById('fc-note');
+      let noteHtml = `অশুদ্ধ: <span class="line-through text-rose-600">${item.wrong}</span>`;
+      if (item.note) {
+        noteHtml += `<br><span class="text-xs text-amber-700 mt-1 inline-block">${item.note}</span>`;
+      }
+      noteEl.innerHTML = noteHtml;
+
+      document.getElementById('fc-rule-box').textContent = item.rule;
+      document.getElementById('fc-counter').textContent = `${toBn(fcIndex + 1)} / ${toBn(fcDeck.length)}`;
+      const pct = ((fcIndex + 1) / fcDeck.length) * 100;
+      document.getElementById('fc-progress').style.width = `${pct}%`;
+    }
+
+    function toggleFlip() {
+      fcFlipped = !fcFlipped;
+      fcCard.classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    fcCard.addEventListener('click', toggleFlip);
+    fcFilter.addEventListener('change', () => applyFcFilter(false));
+    document.getElementById('fc-shuffle').addEventListener('click', () => applyFcFilter(true));
+    document.getElementById('fc-reset-filter').addEventListener('click', () => {
+      fcFilter.value = 'all';
+      applyFcFilter(false);
+    });
+
+    document.getElementById('fc-prev').addEventListener('click', () => {
+      fcFlipped = false;
+      fcCard.classList.remove('rotate-y-180');
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    });
+
+    document.getElementById('fc-next').addEventListener('click', () => {
+      fcFlipped = false;
+      fcCard.classList.remove('rotate-y-180');
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    });
+
+    document.getElementById('fc-mark-known').addEventListener('click', () => {
+      if (!fcDeck.length) return;
+      const item = fcDeck[fcIndex];
+      masteredIds.add(item.id);
+      streak++;
+      saveProgress();
+      fcFlipped = false;
+      fcCard.classList.remove('rotate-y-180');
+      if (fcFilter.value === 'review') {
+        fcDeck = getFilteredWords('review');
+        if (fcIndex >= fcDeck.length) fcIndex = 0;
+      } else {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+      }
+      renderFlashcard();
+    });
+
+    document.getElementById('fc-mark-review').addEventListener('click', () => {
+      if (!fcDeck.length) return;
+      const item = fcDeck[fcIndex];
+      masteredIds.delete(item.id);
+      streak = 0;
+      saveProgress();
+      fcFlipped = false;
+      fcCard.classList.remove('rotate-y-180');
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (viewFlashcard.classList.contains('hidden')) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        toggleFlip();
+      } else if (e.code === 'ArrowRight') {
+        document.getElementById('fc-next').click();
+      } else if (e.code === 'ArrowLeft') {
+        document.getElementById('fc-prev').click();
+      } else if (e.key === 'k' || e.key === 'K') {
+        document.getElementById('fc-mark-known').click();
+      } else if (e.key === 'r' || e.key === 'R') {
+        document.getElementById('fc-mark-review').click();
+      }
+    });
+
+    // QUIZ LOGIC
+    let quizQuestions = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizMistakes = [];
+    let quizAnswered = false;
+
+    const quizSetup = document.getElementById('quiz-setup');
+    const quizActive = document.getElementById('quiz-active');
+    const quizResult = document.getElementById('quiz-result');
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    document.getElementById('quiz-start-btn').addEventListener('click', () => {
+      const countVal = document.getElementById('quiz-count').value;
+      const source = document.getElementById('quiz-source').value;
+      let pool = getFilteredWords(source);
+      if (pool.length === 0) {
+        pool = [...WORDS];
+      }
+      const count = countVal === 'all' ? pool.length : Number(countVal);
+      const picked = shuffleArray(pool).slice(0, Math.min(count, pool.length));
+      quizQuestions = picked.map(item => {
+        const uniqueOpts = Array.from(new Set([item.correct, ...item.distractors])).slice(0, 4);
+        return {
+          item,
+          options: shuffleArray(uniqueOpts)
+        };
+      });
+      quizIdx = 0;
+      quizScore = 0;
+      quizMistakes = [];
+      quizSetup.classList.add('hidden');
+      quizResult.classList.add('hidden');
+      quizActive.classList.remove('hidden');
+      renderQuizQuestion();
+    });
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[quizIdx];
+      document.getElementById('quiz-q-num').textContent = `${toBn(quizIdx + 1)} / ${toBn(quizQuestions.length)}`;
+      document.getElementById('quiz-score').textContent = toBn(quizScore);
+      document.getElementById('quiz-progress').style.width = `${((quizIdx + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById('quiz-prompt').textContent = `নিচের কোন বানানটি শুদ্ধ? (#${toBn(q.item.id)})`;
+
+      const srcBadge = document.getElementById('quiz-badge-source');
+      if (q.item.source === 'special') {
+        srcBadge.textContent = '★ সিটি স্পেশাল';
+        srcBadge.className = 'inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+      } else {
+        srcBadge.textContent = 'প্রমিত নিয়ম (বই)';
+        srcBadge.className = 'inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200';
+      }
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.add('hidden');
+      feedback.className = 'hidden p-4 rounded-2xl text-sm font-medium space-y-1';
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const optsEl = document.getElementById('quiz-options');
+      optsEl.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-lift text-left px-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-400 font-semibold text-base text-slate-800 flex items-center justify-between';
+        const label = ['ক', 'খ', 'গ', 'ঘ'][i] || '';
+        btn.innerHTML = `<span><span class="text-indigo-600 mr-2">${label})</span> ${opt}</span>`;
+        btn.addEventListener('click', () => handleQuizAnswer(opt, btn));
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(selected, btnEl) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = quizQuestions[quizIdx];
+      const isCorrect = selected === q.item.correct;
+      const allBtns = document.getElementById('quiz-options').querySelectorAll('button');
+
+      allBtns.forEach(b => {
+        b.disabled = true;
+        const text = b.textContent.replace(/^[কখগঘ]\)\s*/, '').trim();
+        if (text === q.item.correct) {
+          b.classList.remove('bg-slate-50', 'border-slate-200');
+          b.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+        } else if (b === btnEl && !isCorrect) {
+          b.classList.remove('bg-slate-50', 'border-slate-200');
+          b.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-900');
+        }
+      });
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.remove('hidden');
+      if (isCorrect) {
+        quizScore++;
+        streak++;
+        masteredIds.add(q.item.id);
+        saveProgress();
+        document.getElementById('quiz-score').textContent = toBn(quizScore);
+        feedback.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+        feedback.innerHTML = `<div class="font-bold">✓ সঠিক উত্তর! শুদ্ধ বানান: ${q.item.correct}</div><div class="text-xs sm:text-sm text-emerald-800">${q.item.rule}</div>`;
+      } else {
+        streak = 0;
+        quizMistakes.push(q.item);
+        masteredIds.delete(q.item.id);
+        saveProgress();
+        feedback.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+        feedback.innerHTML = `<div class="font-bold">✗ ভুল হয়েছে! শুদ্ধ বানান: ${q.item.correct}</div><div class="text-xs sm:text-sm text-rose-800">${q.item.rule}</div>`;
+      }
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.textContent = quizIdx === quizQuestions.length - 1 ? 'ফলাফল দেখুন' : 'পরবর্তী প্রশ্ন →';
+      nextBtn.classList.remove('hidden');
+    }
+
+    document.getElementById('quiz-next-btn').addEventListener('click', () => {
+      if (quizIdx < quizQuestions.length - 1) {
+        quizIdx++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    });
+
+    document.getElementById('quiz-quit-btn').addEventListener('click', () => {
+      quizActive.classList.add('hidden');
+      quizSetup.classList.remove('hidden');
+    });
+
+    function showQuizResult() {
+      quizActive.classList.add('hidden');
+      quizResult.classList.remove('hidden');
+      const pct = Math.round((quizScore / quizQuestions.length) * 100);
+      document.getElementById('quiz-result-summary').textContent =
+        `আপনার স্কোর: ${toBn(quizScore)} / ${toBn(quizQuestions.length)} (${toBn(pct)}%)`;
+
+      const mistakesBox = document.getElementById('quiz-mistakes-box');
+      const mistakesList = document.getElementById('quiz-mistakes-list');
+      const practiceBtn = document.getElementById('quiz-practice-mistakes');
+
+      if (quizMistakes.length > 0) {
+        mistakesBox.classList.remove('hidden');
+        practiceBtn.classList.remove('hidden');
+        mistakesList.innerHTML = '';
+        quizMistakes.forEach(m => {
+          const div = document.createElement('div');
+          div.className = 'p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-sm space-y-1';
+          div.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-rose-700 line-through">${m.wrong}</span>
+              <span class="font-bold text-emerald-700">${m.correct}</span>
+            </div>
+            <div class="text-xs text-slate-600">${m.rule}</div>
+          `;
+          mistakesList.appendChild(div);
+        });
+      } else {
+        mistakesBox.classList.add('hidden');
+        practiceBtn.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('quiz-retry-btn').addEventListener('click', () => {
+      quizResult.classList.add('hidden');
+      quizSetup.classList.remove('hidden');
+    });
+
+    document.getElementById('quiz-practice-mistakes').addEventListener('click', () => {
+      fcFilter.value = 'review';
+      applyFcFilter(false);
+      switchTab('flashcard');
+    });
+
+    // FULL LIST LOGIC
+    function renderList() {
+      const q = document.getElementById('list-search').value.trim();
+      const src = document.getElementById('list-source-filter').value;
+      const tbody = document.getElementById('list-tbody');
+      tbody.innerHTML = '';
+      const filtered = WORDS.filter(w => {
+        const matchSrc = src === 'all' || w.source === src;
+        const matchQ = !q || w.wrong.includes(q) || w.correct.includes(q) || w.rule.includes(q) || String(w.id).includes(q);
+        return matchSrc && matchQ;
+      });
+      filtered.forEach(w => {
+        const mastered = masteredIds.has(w.id);
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-indigo-50/40 transition-colors';
+        tr.innerHTML = `
+          <td class="py-2.5 px-4 text-slate-500 font-medium">${toBn(w.id)}${w.source === 'special' ? ' ★' : ''}</td>
+          <td class="py-2.5 px-4 text-rose-600">${w.wrong}</td>
+          <td class="py-2.5 px-4 font-bold text-emerald-700">${w.correct}</td>
+          <td class="py-2.5 px-4 text-xs text-slate-600">${w.rule}</td>
+          <td class="py-2.5 px-4 text-right">
+            <button type="button" data-id="${w.id}" class="toggle-master px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${mastered ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+              ${mastered ? 'আয়ত্ত ✓' : 'বাকি'}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('list-tbody').addEventListener('click', (e) => {
+      const btn = e.target.closest('.toggle-master');
+      if (!btn) return;
+      const id = Number(btn.getAttribute('data-id'));
+      if (masteredIds.has(id)) masteredIds.delete(id);
+      else masteredIds.add(id);
+      saveProgress();
+    });
+
+    document.getElementById('list-search').addEventListener('input', renderList);
+    document.getElementById('list-source-filter').addEventListener('change', renderList);
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      masteredIds.clear();
+      streak = 0;
+      saveProgress();
+      renderFlashcard();
+    });
+
+
+    // RULES SECTION DATA
+    const TATSAMA_RULES = [
+      {
+        badge: "নিয়ম ১.২",
+        title: "ই/ঈ ও উ/ঊ-এর ব্যবহার",
+        desc: "যেসব তৎসম শব্দে ই/ঈ বা উ/ঊ উভয় শুদ্ধ, কেবল সেসব শব্দে হ্রস্ব ই বা উ এবং তার কারচিহ্ন (ি, ু) হবে।",
+        examples: ["কিংবদন্তি", "তরণি"]
+      },
+      {
+        badge: "নিয়ম ১.৩",
+        title: "রেফের পর ব্যঞ্জনবর্ণের দ্বিত্ব বর্জন",
+        desc: "রেফ (র্)-এর পর কোনো ব্যঞ্জনবর্ণের দ্বিত্ব হবে না।",
+        examples: ["অর্জন", "সূর্য"]
+      },
+      {
+        badge: "নিয়ম ১.৪",
+        title: "সন্ধিতে ম্ স্থানে অনুস্বার (ং)",
+        desc: "সন্ধির ক্ষেত্রে ক, খ, গ, ঘ পরে থাকলে পূর্বপদের অন্তস্থিত ম্ স্থানে অনুস্বার (ং) হবে; সন্ধিবদ্ধ না হলে 'ঙ' হবে।",
+        examples: ["অহংকার", "সংগীত"]
+      },
+      {
+        badge: "নিয়ম ১.৫",
+        title: "ইন্-প্রত্যয়ান্ত শব্দে -ত্ব ও -তা যোগ",
+        desc: "সংস্কৃত ইন্-প্রত্যয়ান্ত শব্দের সঙ্গে -ত্ব ও -তা প্রত্যয় যুক্ত হলে দীর্ঘ ঈ-কারের বদলে হ্রস্ব ই-কার হবে।",
+        examples: ["কৃতিত্ব", "প্রতিযোগিতা"]
+      },
+      {
+        badge: "নিয়ম ১.৬",
+        title: "বিসর্গ (ঃ) বর্জন",
+        desc: "শব্দের শেষে বিসর্গ (ঃ) থাকবে না এবং নির্দিষ্ট কিছু শব্দমধ্যস্থ ক্ষেত্রেও বিসর্গ বর্জিত হবে।",
+        examples: ["কার্যত", "ক্রমশ"]
+      }
+    ];
+
+    const NON_TATSAMA_RULES = [
+      {
+        badge: "নিয়ম ২.১",
+        title: "সকল অতৎসম শব্দে ই ও উ-কার",
+        desc: "সকল অতৎসম অর্থাৎ তদ্ভব, দেশি, বিদেশি ও মিশ্র শব্দে কেবল হ্রস্ব ই এবং উ এবং এদের কারচিহ্ন (ি, ু) ব্যবহৃত হবে।",
+        examples: ["আরবি", "সরকারি"]
+      },
+      {
+        badge: "নিয়ম ২.৪",
+        title: "'ং' এবং 'ঙ'-এর ব্যবহার",
+        desc: "শব্দের শেষে প্রাসঙ্গিক ক্ষেত্রে অনুস্বার (ং) ব্যবহৃত হবে; তবে অনুস্বারের সঙ্গে স্বর যুক্ত হলে 'ঙ' হবে।",
+        examples: ["রঙ", "বাঙালি"]
+      },
+      {
+        badge: "নিয়ম ২.৭",
+        title: "মূর্ধন্য 'ণ' ও দন্ত্য 'ন'",
+        desc: "অতৎসম শব্দের বানানে 'ণ' ব্যবহার করা হবে না; ট, ঠ, ড, ঢ-এর আগেও কেবল দন্ত্য 'ন' হবে।",
+        examples: ["ঝরনা", "ঠান্ডা"]
+      },
+      {
+        badge: "নিয়ম ২.৮",
+        title: "শ, ষ, স-এর ব্যবহার",
+        desc: "বিদেশি শব্দে 'ষ' ব্যবহার হয় না; ইংরেজি 's' ধ্বনির জন্য 'স' এবং '-sh/-tion' ধ্বনির জন্য 'শ' ব্যবহৃত হবে।",
+        examples: ["পোশাক", "স্টেশন"]
+      },
+      {
+        badge: "নিয়ম ২.১০–২.১১",
+        title: "হস-চিহ্ন ও ঊর্ধ্ব-কমা বর্জন",
+        desc: "অর্থবিভ্রান্তি বা ভুল উচ্চারণের আশঙ্কা না থাকলে হস-চিহ্ন ও ঊর্ধ্ব-কমা যথাসম্ভব বর্জন করা হবে।",
+        examples: ["করলেন", "বলে"]
+      }
+    ];
+
+    function renderRules() {
+      const renderGroup = (containerId, list, accent) => {
+        const el = document.getElementById(containerId);
+        el.innerHTML = '';
+        list.forEach((r, idx) => {
+          const card = document.createElement('div');
+          card.className = 'stat-card bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5';
+          const badgeCls = accent === 'indigo'
+            ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+            : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm sm:text-base text-slate-900">${toBn(idx + 1)}. ${r.title}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeCls}">${r.badge}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${r.desc}</p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="text-xs font-semibold text-slate-500">উদাহরণ:</span>
+              ${r.examples.map(ex => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold border border-slate-200">${ex}</span>`).join('')}
+            </div>
+          `;
+          el.appendChild(card);
+        });
+      };
+      renderGroup('rules-tatsama', TATSAMA_RULES, 'indigo');
+      renderGroup('rules-non-tatsama', NON_TATSAMA_RULES, 'emerald');
+    }
+
+
+
+    // Word-level diff highlighter for অশুদ্ধ vs শুদ্ধ
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightDiff(wrongStr, correctStr) {
+      const a = wrongStr.trim().split(/\s+/);
+      const b = correctStr.trim().split(/\s+/);
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = m - 1; i >= 0; i--) {
+        for (let j = n - 1; j >= 0; j--) {
+          if (a[i] === b[j]) dp[i][j] = 1 + dp[i + 1][j + 1];
+          else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      const wrongParts = [];
+      const correctParts = [];
+      let i = 0, j = 0;
+      while (i < m && j < n) {
+        if (a[i] === b[j]) {
+          wrongParts.push(escapeHtml(a[i]));
+          correctParts.push(escapeHtml(b[j]));
+          i++; j++;
+        } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+          wrongParts.push(`<mark class="bg-rose-200/90 text-rose-950 px-1 rounded underline decoration-rose-500 font-semibold">${escapeHtml(a[i])}</mark>`);
+          i++;
+        } else {
+          correctParts.push(`<mark class="bg-emerald-200/90 text-emerald-950 px-1 rounded font-bold">${escapeHtml(b[j])}</mark>`);
+          j++;
+        }
+      }
+      while (i < m) {
+        wrongParts.push(`<mark class="bg-rose-200/90 text-rose-950 px-1 rounded underline decoration-rose-500 font-semibold">${escapeHtml(a[i])}</mark>`);
+        i++;
+      }
+      while (j < n) {
+        correctParts.push(`<mark class="bg-emerald-200/90 text-emerald-950 px-1 rounded font-bold">${escapeHtml(b[j])}</mark>`);
+        j++;
+      }
+      return {
+        wrongHtml: wrongParts.join(' '),
+        correctHtml: correctParts.join(' ')
+      };
+    }
+
+    // Opening Splash Intro Logic
+    const splashIntro = document.getElementById('splash-intro');
+    const splashSkip = document.getElementById('splash-skip');
+    let splashDone = false;
+    function closeSplash() {
+      if (splashDone) return;
+      splashDone = true;
+      splashIntro.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+      setTimeout(() => {
+        splashIntro.classList.add('hidden');
+        document.getElementById('gate-input').focus();
+      }, 650);
+    }
+    const splashTimer = setTimeout(closeSplash, 2200);
+    splashSkip.addEventListener('click', () => {
+      clearTimeout(splashTimer);
+      closeSplash();
+    });
+
+    // Security Gate Logic
+    const SECURITY_CODE = "RahMu";
+    const securityGate = document.getElementById('security-gate');
+    const gateCard = document.getElementById('gate-card');
+    const gateForm = document.getElementById('gate-form');
+    const gateInput = document.getElementById('gate-input');
+    const gateError = document.getElementById('gate-error');
+    const gateToggleVis = document.getElementById('gate-toggle-vis');
+
+    gateToggleVis.addEventListener('click', () => {
+      const isPwd = gateInput.type === 'password';
+      gateInput.type = isPwd ? 'text' : 'password';
+      gateToggleVis.textContent = isPwd ? 'লুকান' : 'দেখুন';
+    });
+
+    gateForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (gateInput.value.trim() === SECURITY_CODE) {
+        gateError.classList.add('hidden');
+        securityGate.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+        const dock = document.getElementById('social-dock');
+        setTimeout(() => {
+          securityGate.classList.add('hidden');
+          dock.classList.remove('hidden', 'animate-dock-in');
+          void dock.offsetWidth;
+          dock.classList.add('animate-dock-in');
+        }, 450);
+      } else {
+        gateError.classList.remove('hidden');
+        gateCard.classList.remove('animate-shake');
+        void gateCard.offsetWidth;
+        gateCard.classList.add('animate-shake');
+        gateInput.focus();
+      }
+    });
+
+    document.getElementById('btn-lock-app').addEventListener('click', () => {
+      gateInput.value = '';
+      gateError.classList.add('hidden');
+      document.getElementById('social-dock').classList.add('hidden');
+      securityGate.classList.remove('hidden', 'opacity-0', 'scale-105', 'pointer-events-none');
+      setTimeout(() => gateInput.focus(), 100);
+    });
+
+    // Social Dock Minimize / Expand Toggle
+    const socialDockItems = document.getElementById('social-dock-items');
+    const socialDockToggle = document.getElementById('social-dock-toggle');
+    let dockMinimized = false;
+    socialDockToggle.addEventListener('click', () => {
+      dockMinimized = !dockMinimized;
+      if (dockMinimized) {
+        socialDockItems.classList.add('hidden');
+        socialDockToggle.textContent = '☰';
+      } else {
+        socialDockItems.classList.remove('hidden');
+        socialDockToggle.textContent = '✕';
+      }
+    });
+
+    // MODULE 3 DATA: অপপ্রয়োগ ও শুদ্ধ প্রয়োগ (অনুচ্ছেদ)
+    const PARAGRAPHS = [
+      {
+        id: 1,
+        wrong: "পলাশের ছোট ভগ্নি বকুলের আজ বিয়ে। পলাশ আমার সবচেয়ে ঘনিষ্টতম বন্ধু। এ বিয়েতে সে আমাকে স্বপরিবারে নিমন্ত্রণ করলো। বরের বাড়িতে বিবাহোত্তর বর-কনের সম্বর্ধনা অনুষ্ঠানেও সে আমাকে উপস্থিত থাকার আহ্বান জানালো। আশা করি, আসছে আগামীকাল আমরা ঐ বিয়ের অনুষ্ঠানে যোগদান করবো।",
+        correct: "পলাশের ছোটো বোন বকুলের আজ বিয়ে। পলাশ আমার সবচেয়ে ঘনিষ্ঠ বন্ধু। এ বিয়েতে সে আমাকে সপরিবারে নিমন্ত্রণ করল। বরের বাড়িতে বিবাহোত্তর বর-কনের সংবর্ধনা অনুষ্ঠানেও সে আমাকে উপস্থিত থাকার আহ্বান জানাল। আশা করি, আগামীকাল আমরা ওই বিয়ের অনুষ্ঠানে যোগদান করব।"
+      },
+      {
+        id: 2,
+        wrong: "উদয়মান সূর্যে সবাই সমীহ করে। অস্তমান সূর্যকে কেউ সমীহ করে না। নদীর জলে যে অস্তমান সূর্যের ছায়া পড়েছে তা দেখে আমি প্রীত হলাম। আমি প্রতিদিন নদীর কোলে বসি। নদীর হাওয়া স্বাস্থ্যের পক্ষে ভালো।",
+        correct: "উদীয়মান সূর্যকে সবাই সমীহ করে। অস্তায়মান সূর্যকে কেউ সমীহ করে না। নদীর জলে যে অস্তায়মান সূর্যের ছায়া পড়েছে তা দেখে আমি প্রীত হলাম। আমি প্রতিদিন নদীর কূলে বসি। নদীর হাওয়া স্বাস্থ্যের পক্ষে ভালো।"
+      },
+      {
+        id: 3,
+        wrong: "বৃষ্টি চলাকালীন সময়ে অসীম ফিরে এল। সে খুবই সুবুদ্ধিমান। তার আপাদমস্তক পর্যন্ত ভেজা। পোশাক পাল্টানো আবশ্যকীয়। কিন্তু প্রথমেই সে আকণ্ঠভোজন করিল। তা দেখে অসীমের মা বিস্মিত হলেন। তবে, অসীম নিঃসন্দিহান যে, তার অসুখ হবে না।",
+        correct: "বৃষ্টি চলাকালীন অসীম ফিরে এল। সে খুবই বুদ্ধিমান। তার আপাদমস্তক ভেজা। পোশাক পালটানো আবশ্যক। কিন্তু প্রথমেই সে আকণ্ঠ ভোজন করল। তা দেখে অসীমের মা বিস্মিত হলেন। তবে অসীম নিঃসন্দেহ যে, তার অসুখ হবে না।"
+      },
+      {
+        id: 4,
+        wrong: "ভুলের মধ্য দিয়ে গিয়েই তবে সত্যকে পাওয়া যায়। কোনো ভূল করিয়াছি বুঝতে পারলেই আমি প্রাণ খুলে তা অস্বীকার করে নেব। কিন্তু না বুঝেও নয়, ভয়েও নয়। ভুল করছি বা না করেছি বুঝেও শুধু জেদের খাতিরে বা গো বজায় রাখার জন্য ভুলটাকে ধরে থাকব না। তাহলে আমার সেই নিই নিভে যাবে।",
+        correct: "ভুলের মধ্য দিয়েই তবে সত্যকে পাওয়া যায়। কোনো ভুল করেছি বুঝতে পারলেই আমি প্রাণ খুলে তা স্বীকার করে নেব। কিন্তু না বুঝেও নয়, ভয়েও নয়। ভুল করছি বা করেছি বুঝেও শুধু জেদের বশে বা গোঁ বজায় রাখার জন্য ভুলটাকে ধরে থাকব না। তাহলে আমার আগুন সেদিনই নিভে যাবে।"
+      },
+      {
+        id: 5,
+        wrong: "বাংলাদেশের জাতীয় কবি কাজী নজরুল ইসলামের কবিতা বিচিত্রময়। তার শ্রেষ্ঠতম সৃষ্টি যেমন 'বিদ্রোহী' কবিতা, তেমনি অশ্রুজলে ভেজা অনেক বিরহের গানও তিনি লিখেছেন। তার সৃষ্টিকর্ম বাংলা ভাষাকে বৈচিত্রভাবে সমৃদ্ধ করেছে। সব শিশুরা নজরুলের কবিতা ভালোবাসে।",
+        correct: "বাংলাদেশের জাতীয় কবি কাজী নজরুল ইসলামের কবিতা বৈচিত্রময়। তাঁর শ্রেষ্ঠ সৃষ্টি যেমন 'বিদ্রোহী' কবিতা, তেমনি অশ্রুতে/চোখের জলে ভেজা অনেক বিরহের গানও তিনি লিখেছেন। তাঁর সৃষ্টিকর্ম বাংলা ভাষাকে বিচিত্রভাবে সমৃদ্ধ করেছে। সব শিশুই নজরুলের কবিতা ভালোবাসে।"
+      },
+      {
+        id: 6,
+        wrong: "নিজ ব্যক্তিত্বের বৈচিত্যতা দেখাতে সে সর্বদা সচেষ্ট। এ লক্ষে বিনা প্রয়োজনে মিটিং চলাকালীন সময়েও সে যখন-তখন দাঁড়িয়ে পড়ে। কেউ তার সমালোচনা করলে সে অপমানিতবোধ করে। সে কখনো নিজের দৈন্যতা বুঝতেই পারে না। তাই নিজ অহংকারবোধ নিয়েই সে চলতে থাকে সে।",
+        correct: "নিজ ব্যক্তিত্বের বৈচিত্র্য দেখাতে সে সর্বদা সচেষ্ট। এ লক্ষ্যে বিনা প্রয়োজনে মিটিং চলাকালীন সে যখন-তখন দাঁড়িয়ে পড়ে। কেউ তার সমালোচনা করলে সে অপমানিত বোধ করে। সে কখনো নিজের দীনতা বুঝতেই পারে না। তাই নিজ অহংবোধ নিয়েই সে চলতে থাকে।"
+      },
+      {
+        id: 7,
+        wrong: "আমাদের বঙ্গভূমি সুজলা সুফলা শস্য শ্যামল তবু চাষার উদরে অন্ন নাই কেন? ইহার উত্তর শ্রদ্ধাশীল রবীন্দ্রনাথ ঠাকুর দিয়েছেন ধান তার বসুন্ধারা যার। তাই তো অভাগা চাষাবৃন্দ কে? সে কেবল মাত্র ক্ষেতে ক্ষেতে পুইড়া মরবে হাল বহন করিবে আর পাট উৎপন্ন করিবে। তাহা হইলে চাষার ঘরে যে মোরাই ভরা ধান ছিল গোয়াল ভরা গরু ছিল উঠান ভরা মুরগি ছিল একথার অর্থ কি?",
+        correct: "আমাদের বঙ্গভূমি সুজলা, সুফলা, শস্য-শ্যামলা,— তবু চাষার উদরে অন্ন নাই কেন? ইহার উত্তর শ্রদ্ধাস্পদ রবীন্দ্রনাথ ঠাকুর দিয়াছেন, “ধান্য তার বসুন্ধরা যার”। তাই তো, অভাগা চাষা কে? সে কেবল “ক্ষেতে ক্ষেতে পুইড়া মরিবে”, হাল বহন করিবে, আর পাট উৎপাদন করিবে। তাহা হইলে চাষার ঘরে যে “মোরাই-ভরা ধান ছিল, গোয়াল ভরা গরু ছিল, উঠান ভরা মুরগি ছিল”, এ কথার অর্থ কী?"
+      },
+      {
+        id: 8,
+        wrong: "বিদ্বাজনেরা সাধারণত সংস্কৃতিপ্রিয়। সৌহার্দতা আমাদের বাঙালি সংস্কৃতির প্রাণ। কিন্তু দিন দিন তা ম্লান হওয়ায় আমরা সশঙ্কিত। তবুও নিরাশায় ডুবে থাকলে চলবে না। এক্ষেত্রে যে কোনো শুভ উদ্যোগকে জানাই সুস্বাগত।",
+        correct: "বিদ্বজনেরা সাধারণত সংস্কৃতিপ্রিয়। সৌহার্দ আমাদের বাঙালি সংস্কৃতির প্রাণ। কিন্তু দিন দিন তা ম্লান হওয়ায় আমরা শঙ্কিত। তবুও নৈরাশ্যে ডুবে থাকলে চলবে না। এক্ষেত্রে যে কোনো শুভ উদ্যোগকে জানাই স্বাগত।"
+      },
+      {
+        id: 9,
+        wrong: "রাত জেগে ফেসবুক দেখে অনেক ছাত্ররা নিজেদের শরীরের ক্ষতি করছে। এতে তারা যেমন মানসিক দৌর্বল্যতায় ভুগছে তেমনি পড়াশুনায় হচ্ছে অমনোযোগী। তাছাড়া আবশ্যকীয় প্রস্তুতির অভাবে কাঙ্ক্ষিত ফলাফল অর্জন করতে না পেরে অনেকে চোখে সর্ষে পুষ্প দেখে।",
+        correct: "রাত জেগে ফেসবুক দেখে অনেক ছাত্র নিজেদের শরীরের ক্ষতি করছে। এতে তারা যেমন মানসিক দুর্বলতায় ভুগছে তেমনি পড়াশুনায় হচ্ছে অমনোযোগী। তাছাড়া আবশ্যক প্রস্তুতির অভাবে কাঙ্ক্ষিত ফলাফল অর্জন করতে না পেরে অনেকে চোখে সরষে ফুল দেখে।"
+      },
+      {
+        id: 10,
+        wrong: "ইদানীংকালে ইংরেজি ধাঁচে বাংলা বলার অপচেষ্টা দেখা যাচ্ছে। বিশ্বে বাংলা ভাষাভাষীর সংখ্যা প্রায় পঁচিশ কোটি। শুধুমাত্র গায়ের জোরে কাজ হয় না। পরীক্ষা চলাকালীন সময়ে শিক্ষার্থীরা অনেক বেশি অমনোযোগী থাকে বলে বানান ভুল করে। সরকারি পর্যায়ে সিদ্ধান্ত গ্রহণ করা হয়েছে সর্বস্তরে বাংলা ভাষা চালু করতে হবে।",
+        correct: "ইদানিং ইংরেজি ধাঁচে বাংলা বলার অপচেষ্টা দেখা যাচ্ছে। বিশ্বে বাংলাভাষী লোকের সংখ্যা প্রায় পঁচিশ কোটি। শুধু গায়ের জোরে কাজ হয় না। পরীক্ষা চলাকালীন শিক্ষার্থীরা অনেক বেশি অমনোযোগী থাকে বলে বানান ভুল করে। সরকারি পর্যায়ে সিদ্ধান্ত গৃহীত হয়েছে সর্বস্তরে বাংলা ভাষা চালু করতে হবে।"
+      },
+      {
+        id: 11,
+        wrong: "জামিল সাহেব স্বপরিবারে ছুটি কাটাতে চলেছেন। এবার তাঁর যাত্রা কক্সবাজারের সমুদ্রসৈকত। কিন্তু ট্রেনে কিছু যাত্রীর সৌজন্যতাহীন আচরণে তিনি বড় বিরক্ত হলেন। শিক্ষাসফরের যাত্রীরা অসুরে গলায় সুরদেবীর আরাধনা করছে। তবে তাঁর বিরক্তবোধ প্রকাশ পাওয়া মাত্রই তারা নিজেদের ভুল বুঝতে পারে।",
+        correct: "জামিল সাহেব সপরিবারে ছুটি কাটাতে চলেছেন। এবার তাঁর গন্তব্য কক্সবাজারের সমুদ্রসৈকত। কিন্তু ট্রেনে কিছু যাত্রীর অসৌজন্য আচরণে তিনি বড় বিরক্ত হলেন। শিক্ষাসফরের যাত্রীরা বেসুরো গলায় সুরদেবীর আরাধনা করছে। তবে তাঁর বিরক্তবোধ প্রকাশ পাওয়া মাত্রই তারা নিজেদের ভুল বুঝতে পারে।"
+      }
+    ];
+
+    let allParaVisible = false;
+    function renderParagraphs() {
+      const container = document.getElementById('para-list');
+      container.innerHTML = '';
+      PARAGRAPHS.forEach(pItem => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">অনুচ্ছেদ #${toBn(pItem.id)}</span>
+            <button type="button" class="toggle-para px-3 py-1 rounded-xl bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-800 text-xs font-semibold transition-colors">
+              ${allParaVisible ? 'শুদ্ধরূপ লুকান' : 'শুদ্ধরূপ দেখুন'}
+            </button>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 text-sm sm:text-base text-slate-800 leading-relaxed">
+            <div class="text-xs font-bold text-rose-700 mb-1">অশুদ্ধরূপ (ভুল অংশ চিহ্নিত):</div>
+            ${highlightDiff(pItem.wrong, pItem.correct).wrongHtml}
+          </div>
+          <div class="para-correct ${allParaVisible ? '' : 'hidden'} p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-sm sm:text-base text-slate-900 leading-relaxed">
+            <div class="text-xs font-bold text-emerald-700 mb-1">✓ শুদ্ধরূপ (সংশোধিত অংশ চিহ্নিত):</div>
+            ${highlightDiff(pItem.wrong, pItem.correct).correctHtml}
+          </div>
+        `;
+        card.querySelector('.toggle-para').addEventListener('click', (e) => {
+          const box = card.querySelector('.para-correct');
+          const isHidden = box.classList.toggle('hidden');
+          e.target.textContent = isHidden ? 'শুদ্ধরূপ দেখুন' : 'শুদ্ধরূপ লুকান';
+        });
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('para-toggle-all').addEventListener('click', () => {
+      allParaVisible = !allParaVisible;
+      renderParagraphs();
+    });
+
+    // MODULE 4 DATA: বাক্য শুদ্ধিকরণ (৫০টি বাক্য)
+    const SENTENCES = [
+      { id: 1, wrong: "সকল ছাত্ররা বার্ষিক পরীক্ষায় কৃতিত্বের স্বাক্ষর রাখিয়াছে।", correct: "সকল ছাত্র বার্ষিক পরীক্ষায় কৃতিত্বের স্বাক্ষর রেখেছে।" },
+      { id: 2, wrong: "তাহার সমস্ত শরীর আদ্যোপান্ত ভিজে গেল।", correct: "তাঁর সমস্ত শরীর আদ্যোপান্ত ভিজে গেল।" },
+      { id: 3, wrong: "রাত্রিকালীন সময়ে গ্রামের রাস্তায় কেউ থাকে না।", correct: "রাত্রিকালে গ্রামের রাস্তায় কেউ থাকে না।" },
+      { id: 4, wrong: "আমার সৌভাগ্যক্রমে হঠাৎ পথে তার সাথে সাক্ষাৎ ঘটিল।", correct: "আমার সৌভাগ্যক্রমে হঠাৎ পথে তার সঙ্গে সাক্ষাৎ হলো।" },
+      { id: 5, wrong: "তিনি আজীবনকাল ধরে গরিব মানুষের সেবা করেছেন।", correct: "তিনি আজীবন গরিব মানুষের সেবা করেছেন।" },
+      { id: 6, wrong: "সকল মানুষই তাদের নিজের নিজের দায়িত্ব পালন করা উচিত।", correct: "সকল মানুষেরই নিজের দায়িত্ব পালন করা উচিত।" },
+      { id: 7, wrong: "সে নিজে নিজের চোখে ঘটনাটি দেখেছে।", correct: "সে নিজের চোখে ঘটনাটি দেখেছে।" },
+      { id: 8, wrong: "আমরা সকলে সবাই এই সিদ্ধান্তে একমত।", correct: "আমরা সবাই এই সিদ্ধান্তে একমত।" },
+      { id: 9, wrong: "অধিকাংশ ছাত্ররা পরীক্ষায় ভালো ফল করেছে।", correct: "অধিকাংশ ছাত্র পরীক্ষায় ভালো ফল করেছে।" },
+      { id: 10, wrong: "তিনি স্বপরিবারে অনুষ্ঠানে উপস্থিত হয়েছিলেন।", correct: "তিনি সপরিবারে অনুষ্ঠানে উপস্থিত হয়েছিলেন।" },
+      { id: 11, wrong: "আমার মনের অন্তরে একটি ভয় কাজ করছিল।", correct: "আমার অন্তরে একটি ভয় কাজ করছিল।" },
+      { id: 12, wrong: "সে আবার পুনরায় একই ভুল করল।", correct: "সে আবার একই ভুল করল।" },
+      { id: 13, wrong: "বিনা কারণে অযথা সময় নষ্ট করা উচিত নয়।", correct: "অযথা সময় নষ্ট করা উচিত নয়।" },
+      { id: 14, wrong: "তিনি তার নিজের ব্যক্তিগত মতামত প্রকাশ করেছেন।", correct: "তিনি তাঁর ব্যক্তিগত মতামত প্রকাশ করেছেন।" },
+      { id: 15, wrong: "প্রত্যেক ছাত্রদের নিয়মিত ক্লাসে আসা উচিত।", correct: "প্রত্যেক ছাত্রের নিয়মিত ক্লাসে আসা উচিত।" },
+      { id: 16, wrong: "এই বিষয়টি সম্পর্কে সম্বন্ধে আমার কোনো ধারণা নেই।", correct: "এই বিষয়টি সম্পর্কে আমার কোনো ধারণা নেই।" },
+      { id: 17, wrong: "সে আমার সঙ্গে সাথে বাজারে গিয়েছিল।", correct: "সে আমার সঙ্গে বাজারে গিয়েছিল।" },
+      { id: 18, wrong: "আজকে বর্তমানে আবহাওয়া খুব ভালো।", correct: "বর্তমানে আবহাওয়া খুব ভালো।" },
+      { id: 19, wrong: "আগামী ভবিষ্যতে সে একজন বড় গবেষক হবে।", correct: "ভবিষ্যতে সে একজন বড় গবেষক হবে।" },
+      { id: 20, wrong: "তুমি আমাকে একটি প্রশ্ন জিজ্ঞাসা করেছ।", correct: "তুমি আমাকে একটি প্রশ্ন করেছ।" },
+      { id: 21, wrong: "তিনি বিষয়টি নিয়ে আলোচনা করেছেন।", correct: "তিনি বিষয়টি নিয়ে আলোচনা করেছেন।" },
+      { id: 22, wrong: "সে পরীক্ষায় উত্তীর্ণ হয়ে পাশ করেছে।", correct: "সে পরীক্ষায় উত্তীর্ণ হয়েছে।" },
+      { id: 23, wrong: "দুই ভাই পরস্পরের মধ্যে ঝগড়া করল।", correct: "দুই ভাই ঝগড়া করল।" },
+      { id: 24, wrong: "তিনি নিজের মুখে স্বীকারোক্তি স্বীকার করলেন।", correct: "তিনি নিজের মুখে স্বীকারোক্তি করলেন।" },
+      { id: 25, wrong: "এটি আমার প্রথমবারের প্রথম অভিজ্ঞতা।", correct: "এটি আমার প্রথম অভিজ্ঞতা।" },
+      { id: 26, wrong: "সে তার বক্তব্যটি সংক্ষেপে ছোট করে বলল।", correct: "সে তার বক্তব্যটি সংক্ষেপে বলল।" },
+      { id: 27, wrong: "এই ঘটনাটি আমাকে অত্যন্ত বেশি অবাক করেছে।", correct: "এই ঘটনাটি আমাকে অত্যন্ত অবাক করেছে।" },
+      { id: 28, wrong: "তিনি খুবই চরমভাবে হতাশ হয়েছেন।", correct: "তিনি চরমভাবে হতাশ হয়েছেন।" },
+      { id: 29, wrong: "প্রধান মুখ্য উদ্দেশ্য হলো শিক্ষার উন্নতি করা।", correct: "প্রধান উদ্দেশ্য হলো শিক্ষার উন্নতি করা।" },
+      { id: 30, wrong: "সে পূর্বে আগে এই বিশ্ববিদ্যালয়ে পড়ত।", correct: "সে আগে এই বিশ্ববিদ্যালয়ে পড়ত।" },
+      { id: 31, wrong: "তিনি ভবিষ্যৎ পরিকল্পনা সম্পর্কে আগে থেকেই জানতেন।", correct: "তিনি ভবিষ্যৎ পরিকল্পনা সম্পর্কে জানতেন।" },
+      { id: 32, wrong: "আমরা এই বিষয়ে একটি নতুন করে উদ্যোগ গ্রহণ করেছি।", correct: "আমরা এই বিষয়ে নতুন করে উদ্যোগ গ্রহণ করেছি।" },
+      { id: 33, wrong: "সে ভুল করে ভুলবশত বইটি বাড়িতে রেখে এসেছে।", correct: "সে ভুল করে বইটি বাড়িতে রেখে এসেছে।" },
+      { id: 34, wrong: "সকালবেলা প্রাতঃকালে সে হাঁটতে বের হয়।", correct: "সকালে সে হাঁটতে বের হয়।" },
+      { id: 35, wrong: "তিনি অল্প কিছুসংখ্যক কয়েকজন ছাত্রকে পুরস্কার দিয়েছেন।", correct: "তিনি কয়েকজন ছাত্রকে পুরস্কার দিয়েছেন।" },
+      { id: 36, wrong: "এই সমস্যার সমাধানের জন্য প্রয়োজনীয় দরকারি ব্যবস্থা নেওয়া হয়েছে।", correct: "এই সমস্যার সমাধানের জন্য প্রয়োজনীয় ব্যবস্থা নেওয়া হয়েছে।" },
+      { id: 37, wrong: "সে ঘটনাটি নিজের ব্যক্তিগতভাবে প্রত্যক্ষ করেছে।", correct: "সে ঘটনাটি ব্যক্তিগতভাবে প্রত্যক্ষ করেছে।" },
+      { id: 38, wrong: "আমার মনে হয় যে সম্ভবত সে আসবে।", correct: "আমার মনে হয় সে আসবে।" },
+      { id: 39, wrong: "তিনি খুব সুন্দরভাবে চমৎকারভাবে বিষয়টি ব্যাখ্যা করেছেন।", correct: "তিনি খুব সুন্দরভাবে বিষয়টি ব্যাখ্যা করেছেন।" },
+      { id: 40, wrong: "আমরা সবাই মিলে একসঙ্গে কাজটি সম্পন্ন করেছি।", correct: "আমরা সবাই একসঙ্গে কাজটি সম্পন্ন করেছি।" },
+      { id: 41, wrong: "এই সিদ্ধান্তটি সম্পূর্ণভাবে পুরোপুরি ভুল।", correct: "এই সিদ্ধান্তটি সম্পূর্ণ ভুল।" },
+      { id: 42, wrong: "তিনি তাঁর জীবদ্দশায় জীবিত অবস্থায় অনেক বই লিখেছেন।", correct: "তিনি জীবদ্দশায় অনেক বই লিখেছেন।" },
+      { id: 43, wrong: "সে আমাকে বিনামূল্যে ফ্রি বইটি দিয়েছে।", correct: "তিনি আমাকে বিনামূল্যে বইটি দিয়েছেন।" },
+      { id: 44, wrong: "তিনি আজ সকালে প্রভাতে ঢাকায় পৌঁছেছেন।", correct: "তিনি আজ সকালে ঢাকায় পৌঁছেছেন।" },
+      { id: 45, wrong: "এই কথাটি সম্পূর্ণ সত্য এবং বাস্তব।", correct: "এই কথাটি সম্পূর্ণ সত্য।" },
+      { id: 46, wrong: "আমরা পারস্পরিকভাবে একে অপরকে সাহায্য করি।", correct: "আমরা একে অপরকে সাহায্য করি।" },
+      { id: 47, wrong: "সে ইতিমধ্যে আগে কাজটি শেষ করেছে।", correct: "সে ইতিমধ্যে কাজটি শেষ করেছে।" },
+      { id: 48, wrong: "এই ব্যাপারে আমার ব্যক্তিগতভাবে নিজস্ব মতামত আছে।", correct: "এই ব্যাপারে আমার নিজস্ব মতামত আছে।" },
+      { id: 49, wrong: "প্রতিদিন নিয়মিতভাবে তাকে অনুশীলন করতে হয়।", correct: "প্রতিদিন তাকে অনুশীলন করতে হয়।" },
+      { id: 50, wrong: "শিক্ষার্থীদেরকে তাদের নিজেদের দায়িত্ব সম্পর্কে সচেতন হতে হবে।", correct: "শিক্ষার্থীদের তাদের দায়িত্ব সম্পর্কে সচেতন হতে হবে।" }
+    ];
+
+    let sentDeck = [...SENTENCES];
+    let sentIdx = 0;
+    let sentFlipped = false;
+    const sentCard = document.getElementById('sent-fc-card');
+
+    function renderSentenceFc() {
+      const item = sentDeck[sentIdx];
+      document.getElementById('sent-fc-counter').textContent = `${toBn(sentIdx + 1)} / ${toBn(sentDeck.length)}`;
+      document.getElementById('sent-num-front').textContent = `#${toBn(item.id)}`;
+      document.getElementById('sent-num-back').textContent = `#${toBn(item.id)}`;
+      const diff = highlightDiff(item.wrong, item.correct);
+      document.getElementById('sent-wrong-text').textContent = item.wrong;
+      document.getElementById('sent-correct-text').innerHTML = `<div>${diff.correctHtml}</div><div class="mt-3 text-xs sm:text-sm font-normal text-slate-600">অশুদ্ধ: ${diff.wrongHtml}</div>`;
+    }
+
+    sentCard.addEventListener('click', () => {
+      sentFlipped = !sentFlipped;
+      sentCard.classList.toggle('rotate-y-180', sentFlipped);
+    });
+    document.getElementById('sent-prev').addEventListener('click', () => {
+      sentFlipped = false;
+      sentCard.classList.remove('rotate-y-180');
+      sentIdx = (sentIdx - 1 + sentDeck.length) % sentDeck.length;
+      renderSentenceFc();
+    });
+    document.getElementById('sent-next').addEventListener('click', () => {
+      sentFlipped = false;
+      sentCard.classList.remove('rotate-y-180');
+      sentIdx = (sentIdx + 1) % sentDeck.length;
+      renderSentenceFc();
+    });
+    document.getElementById('sent-shuffle').addEventListener('click', () => {
+      sentDeck = shuffleArray(SENTENCES);
+      sentIdx = 0;
+      sentFlipped = false;
+      sentCard.classList.remove('rotate-y-180');
+      renderSentenceFc();
+    });
+
+    // Sentence Tabs
+    const sentTabs = [
+      [document.getElementById('sent-tab-fc'), document.getElementById('sent-view-fc'), 'fc'],
+      [document.getElementById('sent-tab-quiz'), document.getElementById('sent-view-quiz'), 'quiz'],
+      [document.getElementById('sent-tab-list'), document.getElementById('sent-view-list'), 'list']
+    ];
+    function switchSentTab(name) {
+      sentTabs.forEach(([b, v, n]) => {
+        if (n === name) {
+          b.classList.add('bg-white', 'text-amber-700', 'shadow-sm');
+          b.classList.remove('text-slate-600');
+          v.classList.remove('hidden');
+        } else {
+          b.classList.remove('bg-white', 'text-amber-700', 'shadow-sm');
+          b.classList.add('text-slate-600');
+          v.classList.add('hidden');
+        }
+      });
+      if (name === 'quiz' && sentQuizQs.length === 0) startSentQuiz();
+    }
+    sentTabs[0][0].addEventListener('click', () => switchSentTab('fc'));
+    sentTabs[1][0].addEventListener('click', () => switchSentTab('quiz'));
+    sentTabs[2][0].addEventListener('click', () => switchSentTab('list'));
+
+    // Sentence Quiz (10 random questions)
+    let sentQuizQs = [];
+    let sentQIdx = 0;
+    let sentQScore = 0;
+    let sentQAnswered = false;
+
+    function startSentQuiz() {
+      const picked = shuffleArray(SENTENCES).slice(0, 10);
+      sentQuizQs = picked.map(item => {
+        const otherCorrects = shuffleArray(SENTENCES.filter(x => x.id !== item.id)).slice(0, 2).map(x => x.correct);
+        const opts = shuffleArray([item.correct, item.wrong, ...otherCorrects]);
+        return { item, opts };
+      });
+      sentQIdx = 0;
+      sentQScore = 0;
+      renderSentQuizQ();
+    }
+
+    function renderSentQuizQ() {
+      sentQAnswered = false;
+      const q = sentQuizQs[sentQIdx];
+      document.getElementById('sent-q-num').textContent = `${toBn(sentQIdx + 1)} / ${toBn(sentQuizQs.length)}`;
+      document.getElementById('sent-q-score').textContent = toBn(sentQScore);
+      document.getElementById('sent-q-prompt').textContent = q.item.wrong;
+      const fb = document.getElementById('sent-q-feedback');
+      fb.classList.add('hidden');
+      document.getElementById('sent-q-next').classList.add('hidden');
+      document.getElementById('sent-q-restart').classList.add('hidden');
+
+      const optsEl = document.getElementById('sent-q-options');
+      optsEl.innerHTML = '';
+      q.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 text-sm sm:text-base font-medium text-slate-800 transition-all';
+        btn.textContent = `${['ক', 'খ', 'গ', 'ঘ'][i]}) ${opt}`;
+        btn.addEventListener('click', () => {
+          if (sentQAnswered) return;
+          sentQAnswered = true;
+          const isOk = opt === q.item.correct;
+          optsEl.querySelectorAll('button').forEach(b => {
+            b.disabled = true;
+            const txt = b.textContent.replace(/^[কখগঘ]\)\s*/, '');
+            if (txt === q.item.correct) {
+              b.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+            } else if (b === btn && !isOk) {
+              b.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-900');
+            }
+          });
+          fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-rose-50', 'text-rose-800');
+          if (isOk) {
+            sentQScore++;
+            document.getElementById('sent-q-score').textContent = toBn(sentQScore);
+            fb.classList.add('bg-emerald-50', 'text-emerald-800');
+            fb.textContent = '✓ সঠিক উত্তর!';
+          } else {
+            fb.classList.add('bg-rose-50', 'text-rose-800');
+            fb.textContent = `✗ ভুল হয়েছে! শুদ্ধ বাক্য: ${q.item.correct}`;
+          }
+          if (sentQIdx < sentQuizQs.length - 1) {
+            document.getElementById('sent-q-next').classList.remove('hidden');
+          } else {
+            document.getElementById('sent-q-restart').classList.remove('hidden');
+          }
+        });
+        optsEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById('sent-q-next').addEventListener('click', () => {
+      sentQIdx++;
+      renderSentQuizQ();
+    });
+    document.getElementById('sent-q-restart').addEventListener('click', startSentQuiz);
+
+    function renderSentenceList() {
+      const q = document.getElementById('sent-search').value.trim();
+      const tbody = document.getElementById('sent-tbody');
+      tbody.innerHTML = '';
+      SENTENCES.filter(x => !q || x.wrong.includes(q) || x.correct.includes(q)).forEach(x => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-amber-50/40';
+        tr.innerHTML = `
+          <td class="py-2.5 px-4 text-slate-500 font-medium">${toBn(x.id)}</td>
+          <td class="py-2.5 px-4 text-slate-800">${highlightDiff(x.wrong, x.correct).wrongHtml}</td>
+          <td class="py-2.5 px-4 text-slate-900">${highlightDiff(x.wrong, x.correct).correctHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    document.getElementById('sent-search').addEventListener('input', renderSentenceList);
+
+    // Init
+    updateStats();
+    renderFlashcard();
+    renderList();
+    renderRules();
+    renderParagraphs();
+    renderSentenceFc();
+    renderSentenceList();
+  </script>
+</body>
+</html>
